@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Neuralese Cross-Architecture — Self-contained test."""
-import sys, torch, numpy as np, torch.nn as nn, torch.optim as optim, torch.distributions as D
+import sys, torch, numpy as np, torch.nn as nn, torch.optim as optim, torch.distributions as D, zlib
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
@@ -40,7 +40,7 @@ def gen_function():
 def func_embed(text):
     vec = torch.zeros(EMBED_DIM)
     for i in range(len(text)-1):
-        vec[hash(text[i:i+2])%EMBED_DIM] += 1.0
+        vec[zlib.crc32(text[i:i+2].encode())%EMBED_DIM] += 1.0
     return vec / (vec.norm()+1e-8)
 
 class FuncBank:
@@ -59,10 +59,16 @@ class FuncBank:
 class CNNSender(nn.Module):
     def __init__(self,ld): super().__init__(); self.ce=nn.Embedding(128,32); self.c1=nn.Conv1d(32,64,3,padding=1); self.c2=nn.Conv1d(64,64,5,padding=2); self.fc=nn.Sequential(nn.Linear(128,HIDDEN),nn.ReLU(),nn.Linear(HIDDEN,ld),nn.LayerNorm(ld)); self.vh=nn.Linear(HIDDEN,1)
     def forward(self,txts):
-        B=len(txts);L=min(max(len(t) for t in txts),300);ids=torch.zeros(B,L,dtype=torch.long)
+        B=len(txts);L=min(max(len(t) for t in txts),300);ids=torch.zeros(B,L,dtype=torch.long);lens=torch.zeros(B,dtype=torch.long)
         for b,t in enumerate(txts):
-            for i,ch in enumerate(t[:L]): ids[b,i]=min(ord(ch)%128,127)
-        e=self.ce(ids).permute(0,2,1); c1=torch.relu(self.c1(e)); c2=torch.relu(self.c2(c1)); f=torch.cat([c1.mean(-1),c2.mean(-1)],-1); h=torch.relu(self.fc[0](f))
+            n=min(len(t),L); lens[b]=n
+            for i,ch in enumerate(t[:n]): ids[b,i]=min(ord(ch)%128,127)
+        e=self.ce(ids).permute(0,2,1); c1=torch.relu(self.c1(e)); c2=torch.relu(self.c2(c1))
+        # mask-aware mean pooling: average only over valid (non-padded) positions
+        mask=torch.arange(L,device=ids.device).unsqueeze(0)<lens.unsqueeze(1)  # [B,L]
+        m=mask.unsqueeze(1).float()  # [B,1,L]
+        f=torch.cat([(c1*m).sum(-1)/(m.sum(-1).clamp(min=1)),(c2*m).sum(-1)/(m.sum(-1).clamp(min=1))],-1)
+        h=torch.relu(self.fc[0](f))
         return self.fc[2](self.fc[1](h)),self.vh(h).squeeze(-1)
 
 class LSTMSender(nn.Module):
@@ -77,10 +83,17 @@ class LSTMSender(nn.Module):
 class AttnSender(nn.Module):
     def __init__(self,ld): super().__init__(); self.ce=nn.Embedding(128,32); self.pe=nn.Parameter(torch.randn(1,300,32)*0.02); self.attn=nn.MultiheadAttention(32,4,batch_first=True); self.zh=nn.Sequential(nn.Linear(32,HIDDEN),nn.ReLU(),nn.Linear(HIDDEN,ld),nn.LayerNorm(ld)); self.vh=nn.Linear(HIDDEN,1)
     def forward(self,txts):
-        B=len(txts);L=min(max(len(t) for t in txts),300);ids=torch.zeros(B,L,dtype=torch.long)
+        B=len(txts);L=min(max(len(t) for t in txts),300);ids=torch.zeros(B,L,dtype=torch.long);lens=torch.zeros(B,dtype=torch.long)
         for b,t in enumerate(txts):
-            for i,ch in enumerate(t[:L]): ids[b,i]=min(ord(ch)%128,127)
-        e=self.ce(ids)+self.pe[:,:L,:]; a,_=self.attn(e,e,e); p=a.mean(1); h=torch.relu(self.zh[0](p))
+            n=min(len(t),L); lens[b]=n
+            for i,ch in enumerate(t[:n]): ids[b,i]=min(ord(ch)%128,127)
+        e=self.ce(ids)+self.pe[:,:L,:]
+        # mask padding so attention never attends to it, and pool only over valid positions
+        pad_mask=torch.arange(L,device=ids.device).unsqueeze(0)>=lens.unsqueeze(1)  # [B,L] True=pad
+        a,_=self.attn(e,e,e,key_padding_mask=pad_mask)
+        valid=(~pad_mask).float().unsqueeze(-1)
+        p=(a*valid).sum(1)/valid.sum(1).clamp(min=1)
+        h=torch.relu(self.zh[0](p))
         return self.zh[2](self.zh[1](h)),self.vh(h).squeeze(-1)
 
 class Receiver(nn.Module):
@@ -93,7 +106,9 @@ def train(sender,receiver,nc=4,epochs=4000):
         cand,tpos,txts=bank.sample(32); z,v=sender(txts); logits=receiver(cand,z)
         dist=D.Categorical(logits=logits); acts=dist.sample(); lps=dist.log_prob(acts); r=(acts==tpos).float()*2-1
         loss=-(lps*(r-v.detach())).mean()+0.5*nn.MSELoss()(v,r)-0.02*dist.entropy().mean()
-        opt.zero_grad();loss.backward();opt.step();sch.step()
+        opt.zero_grad();loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)  # prevent weight explosion
+        opt.step();sch.step()
         acc=(acts==tpos).float().mean().item()
         if acc>best:best=acc
     return best

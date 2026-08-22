@@ -19,7 +19,7 @@ from referential_game import (
 )
 
 # --- DYNAMIC CONFIG ---
-EPOCHS_PER_RUN = 4000  # Reduced for speed in sweep
+EPOCHS_PER_RUN = 8000  # proven budget (AGENTS.md: 4,000+ converges; 16D+ needs 8,000+)
 BATCH = 32
 LR = 1e-3
 ENTROPY_COEF = 0.02
@@ -105,7 +105,9 @@ def train_one(sender, receiver, bank, latent_dim, num_candidates, epochs=EPOCHS_
         value_loss = nn.MSELoss()(values, rewards)
         loss = policy_loss + VALUE_COEF * value_loss - ENTROPY_COEF * entropy
 
-        opt.zero_grad(); loss.backward(); opt.step(); sch.step()
+        opt.zero_grad(); loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)  # prevent weight explosion
+        opt.step(); sch.step()
         acc = (actions == target_pos).float().mean().item()
         if acc > best_acc: best_acc = acc
 

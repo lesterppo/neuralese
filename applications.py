@@ -8,7 +8,7 @@ Tests three real-world applications:
 """
 
 import torch, torch.nn as nn, torch.optim as optim, torch.distributions as D
-import numpy as np, json, hashlib
+import numpy as np, json, hashlib, zlib
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
@@ -99,7 +99,7 @@ def text_to_embedding(text, dim=128):
     """Hash text to fixed-dim embedding."""
     vec = torch.zeros(dim)
     for i in range(len(text) - 1):
-        vec[hash(text[i:i+2]) % dim] += 1.0
+        vec[zlib.crc32(text[i:i+2].encode()) % dim] += 1.0
     return vec / (vec.norm() + 1e-8)
 
 

@@ -1,5 +1,5 @@
 """Neuralese Applications v2 — Realistic Scale"""
-import torch, torch.nn as nn, torch.optim as optim, numpy as np
+import torch, torch.nn as nn, torch.optim as optim, numpy as np, zlib
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
@@ -31,7 +31,7 @@ def gen_task():
 
 def text_emb(text):
     v = torch.zeros(128)
-    for i in range(len(text)-1): v[hash(text[i:i+2])%128] += 1.0
+    for i in range(len(text)-1): v[zlib.crc32(text[i:i+2].encode())%128] += 1.0
     return v / (v.norm() + 1e-8)
 
 class Sender(nn.Module):

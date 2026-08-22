@@ -20,7 +20,7 @@ WHY THIS IS THE LITMUS TEST:
 """
 
 import torch, torch.nn as nn, torch.optim as optim, torch.distributions as D
-import numpy as np, hashlib, uuid
+import numpy as np, hashlib, uuid, zlib
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
@@ -81,7 +81,7 @@ def func_to_embedding(func_text):
     """Hash function text to fixed-dim embedding."""
     vec = torch.zeros(EMBED_DIM)
     for i in range(len(func_text) - 1):
-        h = hash(func_text[i:i+2]) % EMBED_DIM
+        h = zlib.crc32(func_text[i:i+2].encode()) % EMBED_DIM
         vec[h] += 1.0
     norm = vec.norm() + 1e-8
     return vec / norm
@@ -184,7 +184,9 @@ def train_game(sender, receiver, bank, epochs=EPOCHS):
         value_loss = nn.MSELoss()(values, rewards)
         loss = policy_loss + VALUE_COEF * value_loss - ENTROPY_COEF * entropy
 
-        opt.zero_grad(); loss.backward(); opt.step(); sch.step()
+        opt.zero_grad(); loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)  # prevent weight explosion
+        opt.step(); sch.step()
 
         acc = (actions == target_pos).float().mean().item()
         hist["loss"].append(loss.item())

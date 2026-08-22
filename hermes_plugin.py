@@ -8,7 +8,7 @@ Pipeline: text → CNN Sender → 8D vector → Receiver → decoded text
 The vector never enters the LLM context window.
 """
 import torch, torch.nn as nn, torch.optim as optim, torch.distributions as D
-import numpy as np, json, hashlib, sys, os
+import numpy as np, json, hashlib, sys, os, zlib
 from pathlib import Path
 
 MODEL_DIR = Path("models"); MODEL_DIR.mkdir(exist_ok=True)
@@ -42,7 +42,7 @@ FUNCTIONS = [
 def func_embed(text, dim=EMBED_DIM):
     v = torch.zeros(dim)
     for i in range(len(text)-1):
-        v[hash(text[i:i+2]) % dim] += 1.0
+        v[zlib.crc32(text[i:i+2].encode()) % dim] += 1.0
     return v / (v.norm() + 1e-8)
 
 
@@ -136,7 +136,7 @@ def train_models(epochs=4000):
         log_probs = dist.log_prob(actions)
         rewards = (actions == targets).float() * 2.0 - 1.0
         advantage = rewards - v_batch.detach()
-        loss = -(log_probs * advantage).mean() + 0.5 * nn.MSELoss()(v_batch, rewards) - 0.02 * dist.entropy().mean()
+        loss = -(log_probs * advantage).mean() + 0.5 * nn.MSELoss()(v_batch.squeeze(-1), rewards) - 0.02 * dist.entropy().mean()
         opt.zero_grad(); loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)  # Prevent explosion
         opt.step(); sch.step()

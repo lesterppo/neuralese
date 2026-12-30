@@ -66,3 +66,6 @@ exist for Scale3 (nothing ran); host provision logs are not vendored.
 Baseline for any rerun: Arm A exact 187/512 = 36.52%, fields
 kind/action/level/scope/channel .998/.615/.916/.785/.838, null 0/256,
 shuffle 5/256, text 18/256 = 7.03%.
+
+## Scale3 Kaggle result (2026-12-31)
+Scale3 Kaggle update 2026-12-31: seed-2 DIVERGED exact 0/512 (U1 miss, recipe seed-fragile); channel/action-weighted continue from banked Arm A adapter exact 224/512=43.75% new best (U2 pass, S3>=50% miss, U3 channel .820<.90 miss, shuffle 6/256=2.34% U4 marginal miss, text 18/256) — see SCALE3_KAGGLE_REPORT.md.

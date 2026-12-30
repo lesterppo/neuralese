@@ -1,9 +1,11 @@
-# Colab LLM latent leg — YELLOW — Arm A 36.52% best, Leg 2 NEGATIVE
+# Colab LLM latent leg — YELLOW — Arm A 36.52% best, Leg 2 NEGATIVE, Scale3 BLOCKED-capacity
 
 **Status: YELLOW on real T4. Best citable number: Arm A exact
 187/512=36.52% (scale leg, EOS-corrected). Leg-2 scale-further recipe
 regressed (59/512=11.52%, seed-fragile); S3 ≥50% missed again; no scale
-improvement claimed.** History below: first rerun exact 35/512=6.84%
+improvement claimed. Scale3 (Arm A seed-2 + weighted continue) was
+BLOCKED-capacity — 12/12 provisioning failures, no training ran, no
+Scale3 numbers.** History below: first rerun exact 35/512=6.84%
 (null 0/256, shuffle 2/256, partner 0/256); driver_4b.py is fix2.
 
 History: the first two attempts were BLOCKED-capacity — 12/12 provision
@@ -56,3 +58,20 @@ seed-fragile. Arm A 187/512=36.52% remains best. Recommended next (not
 run): exact Arm A recipe seed 2, and/or low-LR continue Arm A adapter
 with channel-weighted loss. Adapter checkpoints not vendored (sha256 in
 SCALE2_REPORT.md).
+
+## Scale3 — Arm A seed-2 + channel/action-weighted continue: BLOCKED-capacity (2026-12-30/31)
+See SCALE3_REPORT.md; driver `driver_scale3.py` (vendored, py_compile
+clean, NOT executed — no GPU was provisioned). Prereg U1-U5 + S3>=50%
+carried unchanged, appended before training. Leg A: exact Arm A recipe
+seed 777 (2400 steps bs64 lr 8e-4, prefix weights [1,1,2,3,9],
+corrected-EOS eval, test n=512 seed 99). Leg B: continue banked Arm A
+adapter (sha256 e78b6a60…eb7cd, verified locally) at peak lr 1.5e-4,
+cap 1200 steps, field-token weights kind1/action3/level1/scope1.5/
+channel4/EOS1 via prefix-tokenization spans, checkpoint selection on
+validation n=256 seed 12345 (distinct from test), plateau 3 ckpts.
+Provisioning: 12/12 attempts gpu-unavailable over the ~60min cap
+(primary + one fallback account, identifiers scrubbed); cap honoured,
+Kaggle not used, nothing to tear down, active account restored.
+U1-U5/S3 NOT RUN — not passed, not failed. No results JSON/adapters
+exist for Scale3. Arm A 187/512=36.52% remains best; seed variance
+still unestimated (n=1).

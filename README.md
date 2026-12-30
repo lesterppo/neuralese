@@ -19,9 +19,11 @@ Modern latent-communication work this sits next to: Coconut
 ## v2 results (2026-12-30, denominators stated; full detail in REPORT.md)
 
 Preregistration: `PREREG.md` (bars B1–B18, scale S1–S6, Leg-2 T1–T5,
-Leg-1 C1–C6; B14 monitorability voided by project direction). Four
-independent lanes plus two follow-up legs (2026-12-30); disagreements
-are kept, not averaged away. Both-legs summary: `BOTH_REPORT.md`.
+Leg-1 C1–C6, Scale3 U1–U5; B14 monitorability voided by project
+direction). Four independent lanes plus follow-up legs (2026-12-30);
+disagreements are kept, not averaged away. Both-legs summary:
+`BOTH_REPORT.md`; Scale3 (BLOCKED-capacity, no training ran):
+`SCALE3_REPORT.md`.
 
 | Lane | Verdict | Headline numbers |
 |---|---|---|
@@ -29,7 +31,7 @@ are kept, not averaged away. Both-legs summary: `BOTH_REPORT.md`.
 | 1B — learned core (`learned_neuralese/`) | GREEN (synthetic) | Held-out unseen combos: decision 98.1% (3923/4000), exact 100% (4000/4000); null exact 0.03%, shuffle 0.08%. Partner generalization ratio 1.003 (held-out pairs 97.5% vs trained 97.2%). Bandwidth: D8 exact 99.6%, D16 99.98% (D4 0.15%). int8 64b = 0.060× JSON (1072b). Tests 10/10. Single seed, synthetic clean state, no LLM in loop |
 | 2 — independent Gemini leg (`experiments/lane2-gemini/`) | YELLOW | Held-out 76.67% (920/1200) — preregistered ≥80% bar **missed** at 8D; 16D sweep 84.17% (505/600) clears. Unseen partner 74.5% (447/600); unseen combos 8.75% (105/1200), holistic. Tests 27/27 |
 | 3 — adversarial audit of v1 (`experiments/lane3-antigravity/`, `experiments/falsification_harness.py`) | Original NOT READY | v1 game plausible but near-vacuous: channel overcapacity 41–83×, untrained hash-NN 57.3%@8D / 98.1%@64D vs 25% chance, train/test Jaccard 0.958, "cross-arch 6/6" = 3 co-trained pairs, zero cross pairs, stranger decoder 0.000 |
-| 4 — Colab T4 LLM latent (`colab/`) | **YELLOW — Arm A 36.52% exact remains best; Leg-2 scale-further NEGATIVE** | Scale leg (EOS-corrected): Arm A exact 187/512=36.52% vs corrected baseline 42/512=8.20%, null 0/256, shuffle 5/256; 1.7B receiver 39/512=7.62% (bar missed); text 7.03% (360M) / 63.28% (1.7B). Leg 2 (2× steps + prefix-weight shift): seed 1 exact 59/512=11.52% (channel field collapsed to 0.238), seed 2 diverged (0/256) then reclaimed, S3 ≥50% missed again — no scale improvement claimed. See `colab/SCALE_REPORT.md`, `colab/SCALE2_REPORT.md` |
+| 4 — Colab T4 LLM latent (`colab/`) | **YELLOW — Arm A 36.52% exact remains best; Leg-2 scale-further NEGATIVE** | Scale leg (EOS-corrected): Arm A exact 187/512=36.52% vs corrected baseline 42/512=8.20%, null 0/256, shuffle 5/256; 1.7B receiver 39/512=7.62% (bar missed); text 7.03% (360M) / 63.28% (1.7B). Leg 2 (2× steps + prefix-weight shift): seed 1 exact 59/512=11.52% (channel field collapsed to 0.238), seed 2 diverged (0/256) then reclaimed, S3 ≥50% missed again — no scale improvement claimed. Scale3 (exact Arm A seed-2 + channel/action-weighted continue, prereg U1–U5): **BLOCKED-capacity, provisioning 12/12 gpu-unavailable over ~60min, no training ran, no numbers claimed**. See `colab/SCALE_REPORT.md`, `colab/SCALE2_REPORT.md`, `colab/SCALE3_REPORT.md` |
 | Leg 1 — compositionality conflict (`experiments/leg1-compositionality/`) | **SETTLED: split structure** | Random combo holdout (all factor pairs seen in training): unseen exact 82–100%. Systematic pair holdout (a factor pair never co-occurred): 3–27% mean, failure localized to the held-out pair. Split-only flips >70 pts both ways (81.88% 9826/12000; 26.58% 3190/12000); independent Gemini replication 2.65% (191/7200) structured vs 85.72% (6172/7200) random. See `COMPOSITIONALITY_REPORT.md` |
 
 ### Compositionality: settled — interaction-coverage-bound (Leg 1)
@@ -62,7 +64,9 @@ Not demonstrated: open-ended semantics, novel vocabulary/entities,
 systematic pair generalization (Leg 1), stranger populations, multi-turn
 open negotiation. Real LLM latent exchange is proven only at Arm A
 36.52% exact (187/512); the Leg-2 longer-training recipe regressed to
-11.52% (59/512) and is seed-fragile — Arm A remains the citable number. Grammar/text still win exactness-by-construction,
+11.52% (59/512) and is seed-fragile; Scale3 seed-2/continue was
+BLOCKED-capacity (12/12 provisioning failures, nothing ran) — Arm A
+remains the citable number, seed variance still unestimated (n=1). Grammar/text still win exactness-by-construction,
 non-co-trained interop, and novel vocabulary.
 
 ## Layout
@@ -82,10 +86,13 @@ non-co-trained interop, and novel vocabulary.
 - `colab/` — LLM latent drivers (Qwen3-0.6B → 64D adaptive latent →
   SmolLM2-360M, different family, FP16): `driver_4b.py` (fix2),
   `driver_scale.py` (Arm A, best), `driver_leg2.py` (Leg 2, NEGATIVE),
-  `eval_eosfix.py`, results JSON, `SCALE_REPORT.md`, `SCALE2_REPORT.md`
-- `PREREG.md`, `REPORT.md`, `COMPOSITIONALITY_REPORT.md`, `BOTH_REPORT.md`
-  — preregistration (incl. Leg-1/Leg-2 amendments), full lane report,
-  compositionality settlement, both-legs merge summary
+  `driver_scale3.py` (Scale3, BLOCKED-capacity, not executed),
+  `eval_eosfix.py`, results JSON, `SCALE_REPORT.md`, `SCALE2_REPORT.md`,
+  `SCALE3_REPORT.md`
+- `PREREG.md`, `REPORT.md`, `COMPOSITIONALITY_REPORT.md`, `BOTH_REPORT.md`,
+  `SCALE3_REPORT.md` — preregistration (incl. Leg-1/Leg-2/Scale3
+  amendments), full lane report, compositionality settlement, both-legs
+  merge summary, Scale3 blocked-capacity report
 - v1 files (`referential_game.py`, `maze_*.py`, `hermes_plugin.py`, …) are
   retained as historical diagnostics; Lane 3's audit of their claims is in
   `experiments/lane3-antigravity/SUMMARY.md`. Communication must be the only

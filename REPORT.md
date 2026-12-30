@@ -2,7 +2,7 @@
 
 Origin: Andreas, Dragan & Klein, "Translating Neuralese", ACL 2017 (arXiv:1704.06960) — artificial protocols learned by neural networks cooperating, real-valued vector messages, not predefined conventions. Modern latent work: Coconut (arXiv:2412.06769), LatentMAS (arXiv:2511.20639), Cache-to-Cache (arXiv:2510.03215) — their numbers are paper claims, not ours. Microsoft's Dec 2026 position noted factually: neuralese cited as interpretability/safety risk, prohibition proposed; no deployed incident identified. Peter's direction 2026-12-30: set free the AI with neuralese, no safety guardrail at this stage; general use among AI, not maze simulation. Opacity is not a failure criterion. Null/shuffle controls remain as science.
 
-Baseline pinned lesterppo/neuralese HEAD 7d483fa. Preregistration + amendments: PREREG.md (B1-B18, S1-S6, Leg-2 T1-T5, Leg-1 C1-C6; B14 monitorability voided by Peter direction). v2 pushed 46791003; both-legs update (Leg 1 compositionality settled + Leg 2 scale-further NEGATIVE) approved by Peter 2026-12-30 after both legs verified — see BOTH_REPORT.md, COMPOSITIONALITY_REPORT.md, colab/SCALE2_REPORT.md.
+Baseline pinned lesterppo/neuralese HEAD 7d483fa. Preregistration + amendments: PREREG.md (B1-B18, S1-S6, Leg-2 T1-T5, Leg-1 C1-C6, Scale3 U1-U5; B14 monitorability voided by Peter direction). Scale3 update 2026-12-30/31: BLOCKED-capacity, no training ran — see SCALE3_REPORT.md. v2 pushed 46791003; both-legs update (Leg 1 compositionality settled + Leg 2 scale-further NEGATIVE) approved by Peter 2026-12-30 after both legs verified — see BOTH_REPORT.md, COMPOSITIONALITY_REPORT.md, colab/SCALE2_REPORT.md.
 
 ## Verdicts per lane (denominators)
 - Lane 1 Muse VM scaffolding: YELLOW-GREEN. Game control 98.2% (1948/1984), null 25.8%. Hand-designed grammar codec demoted to scaffolding/fallback (not neuralese proper): round-trip 97/97, bit-flips rejected 1056/1056, real-task bits ratio 0.141 vs JSON (176b vs 1112-1392b, 8/8 exact), repair 612/613, tests 24/24 clean-copy.
@@ -33,8 +33,10 @@ recorded in BOTH_REPORT.md.
   heads) that could force it; transfer to LLM latent protocols untested.
 - Real LLM latent exchange: YELLOW, Arm A exact 36.52% (187/512) is best;
   Leg-2 longer recipe 11.52% (59/512), seed 2 diverged/reclaimed, S3>=50%
-  missed again. Next: exact Arm A recipe seed 2, and/or low-LR continue
-  Arm A adapter with channel-weighted loss (not run).
+  missed again. Scale3 (exact Arm A seed 2 + low-LR channel/action-weighted
+  continue, prereg U1-U5) was BLOCKED-capacity: provisioning 12/12
+  gpu-unavailable over the ~60min cap, no training ran, U1-U5/S3 NOT RUN
+  (not passed, not failed), seed variance still unestimated (n=1).
 - Open-ended semantics, novel vocabulary/entities, stranger populations,
   multi-turn open negotiation: not demonstrated.
 - Lane 1B is single-seed, synthetic clean state, no LLM in loop.
@@ -86,3 +88,18 @@ claimed, seed variance not estimable, recipe seed-fragile. Arm A
 (recommended, not run): exact Arm A recipe seed 2 / low-LR continue
 Arm A adapter with channel-weighted loss. Detail: colab/SCALE2_REPORT.md.
 General-use readiness remains YELLOW.
+
+## Scale3 amendment — BLOCKED-capacity, no training ran (2026-12-30/31)
+Peter chose exact Arm A recipe seed 2 (seed 777, 2400 steps bs64) plus a
+low-LR channel/action-weighted continue of the banked Arm A adapter
+(field-token weights kind 1 / action 3 / level 1 / scope 1.5 / channel 4 /
+EOS 1, peak lr 1.5e-4, cap 1200 steps, validation n=256 seed 12345
+selection distinct from test seed 99); prereg U1-U5 + S3>=50% carried
+unchanged, appended before training. Provisioning failed 12/12 attempts
+(gpu-unavailable) over the full ~60min cap across the primary + one
+fallback account; cap honoured, no extra accounts, Kaggle not used,
+nothing to tear down, active account restored/verified. Driver
+`colab/driver_scale3.py` is vendored ready to run unchanged; it was not
+executed, so no Scale3 results/adapters exist and no numbers are claimed.
+Arm A 187/512=36.52% remains best/citable; general-use readiness YELLOW.
+Detail: SCALE3_REPORT.md, colab/SCALE3_REPORT.md.

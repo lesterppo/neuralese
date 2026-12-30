@@ -33,17 +33,23 @@ Null/shuffle controls are science and stay.
   chance, train/test Jaccard 0.958, stranger decoder 0.000). See
   `experiments/lane3-antigravity/SUMMARY.md` and
   `experiments/falsification_harness.py` before citing any v1 number.
-- `colab/` LLM latent: **YELLOW — Arm A remains best, Leg 2 NEGATIVE**.
+- `colab/` LLM latent: **YELLOW — Arm A remains best, Leg 2 NEGATIVE,
+  Scale3 BLOCKED-capacity (nothing ran)**.
   Arm A exact 187/512=36.52% (EOS-corrected; baseline corrected
   42/512=8.20%), null 0/256, shuffle 5/256; Arm B 1.7B 39/512=7.62%;
   text 18/256=7.03% (360M) vs 162/256=63.28% (1.7B). Leg 2 (2× steps +
   prefix shift, S3≥50% carried, missed again): seed 1 59/512=11.52%
   (channel 0.238 collapsed), null 0/256, shuffle 2/256, bandwidth
   monotonic, text 18/256; seed 2 diverged 0/256 then reclaimed, no
-  eval512, variance not estimable, recipe seed-fragile. Do not claim
-  scale improvement. Next: exact Arm A recipe seed 2 / low-LR continue
-  Arm A adapter channel-weighted. See `colab/SCALE_REPORT.md`,
-  `colab/SCALE2_REPORT.md`, `BOTH_REPORT.md`. Eval must truncate
+  eval512, variance not estimable, recipe seed-fragile. Scale3 (exact
+  Arm A seed 2 seed777 + low-LR continue, field weights kind1/action3/
+  level1/scope1.5/channel4/EOS1, val seed12345 selection, prereg U1-U5 +
+  S3 carried): provisioning 12/12 gpu-unavailable over ~60min cap
+  2026-12-30/31, **no training ran, no Scale3 numbers**; driver
+  `colab/driver_scale3.py` vendored ready to run unchanged on a fresh
+  order. Do not claim scale improvement or seed variance (still n=1).
+  See `colab/SCALE_REPORT.md`, `colab/SCALE2_REPORT.md`,
+  `colab/SCALE3_REPORT.md`, `BOTH_REPORT.md`. Eval must truncate
   generation at first EOS or exact-match is corrupted.
 - General-use readiness overall: YELLOW. Not demonstrated: open-ended
   semantics, novel vocabulary, stranger populations,

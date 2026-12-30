@@ -1,0 +1,279 @@
+{
+ "B1_baseline_referential_control": {
+  "accuracy": 0.9818548387096774,
+  "correct": 1948,
+  "n": 1984,
+  "null_accuracy": 0.25806451612903225,
+  "null_correct": 512,
+  "chance": 0.25,
+  "latent_dim": 8,
+  "candidates": 4,
+  "train_steps": 3000,
+  "train_seconds": 27.6,
+  "note": "numpy MLP reimplementation; see module docstring"
+ },
+ "B2_B3_codec": {
+  "roundtrip_exact": 97,
+  "roundtrip_n": 97,
+  "single_bit_flips": 1056,
+  "flips_rejected": 1056,
+  "heldout_rule_codec_slot_accuracy": 1.0,
+  "heldout_slots": [
+   2000,
+   2000
+  ],
+  "note": "rule codec generalizes by construction; NOT emergence"
+ },
+ "B3_learned_compositional": {
+  "slot_accuracy": 1.0,
+  "exact_match": 1.0,
+  "slots_correct": 2000,
+  "slots_total": 2000,
+  "test_combos": 500,
+  "train_combos": 1600,
+  "note": "learned MLP decoder, fixed random slot embeddings, held-out unseen combinations"
+ },
+ "B4_candidate_scaling_residual": {
+  "4": {
+   "accuracy": 1.0,
+   "correct": 2000,
+   "null_accuracy": 0.2425,
+   "null_correct": 485,
+   "n": 2000,
+   "chance": 0.25,
+   "noise_sigma": 0.1
+  },
+  "8": {
+   "accuracy": 1.0,
+   "correct": 2000,
+   "null_accuracy": 0.1375,
+   "null_correct": 275,
+   "n": 2000,
+   "chance": 0.125,
+   "noise_sigma": 0.1
+  },
+  "16": {
+   "accuracy": 1.0,
+   "correct": 2000,
+   "null_accuracy": 0.059,
+   "null_correct": 118,
+   "n": 2000,
+   "chance": 0.0625,
+   "noise_sigma": 0.1
+  },
+  "32": {
+   "accuracy": 1.0,
+   "correct": 2000,
+   "null_accuracy": 0.0285,
+   "null_correct": 57,
+   "n": 2000,
+   "chance": 0.03125,
+   "noise_sigma": 0.1
+  }
+ },
+ "B5_noise": {
+  "0.0": {
+   "accuracy": 1.0,
+   "correct": 4000,
+   "n": 4000
+  },
+  "0.05": {
+   "accuracy": 1.0,
+   "correct": 4000,
+   "n": 4000
+  },
+  "0.1": {
+   "accuracy": 1.0,
+   "correct": 4000,
+   "n": 4000
+  },
+  "0.2": {
+   "accuracy": 0.95725,
+   "correct": 3829,
+   "n": 4000
+  },
+  "0.3": {
+   "accuracy": 0.70675,
+   "correct": 2827,
+   "n": 4000
+  }
+ },
+ "real_tasks": {
+  "tasks": [
+   {
+    "task": "delegation",
+    "wire_bits": 176,
+    "json_bits": 1296,
+    "minified_json_bits": 768,
+    "ratio_vs_json": 0.13580246913580246,
+    "ratio_vs_minified": 0.22916666666666666,
+    "exact_slot_recovery": true,
+    "human_fallback": "[DELEGATE] actor=planner tool=search object=task constraint=read_only provenance=self uncertainty=0.10 priority=2 deadline=30min"
+   },
+   {
+    "task": "tool_result_relay",
+    "wire_bits": 176,
+    "json_bits": 1288,
+    "minified_json_bits": 848,
+    "ratio_vs_json": 0.13664596273291926,
+    "ratio_vs_minified": 0.20754716981132076,
+    "exact_slot_recovery": true,
+    "human_fallback": "[REPORT] actor=tool_agent tool=code_exec object=result constraint=exact_format provenance=tool_output uncertainty=0.05 priority=0"
+   },
+   {
+    "task": "plan_handoff",
+    "wire_bits": 176,
+    "json_bits": 1392,
+    "minified_json_bits": 864,
+    "ratio_vs_json": 0.12643678160919541,
+    "ratio_vs_minified": 0.2037037037037037,
+    "exact_slot_recovery": true,
+    "human_fallback": "[ASSERT] actor=planner tool=delegate object=plan constraint=human_approval provenance=peer_agent uncertainty=0.30 priority=0 deadline=120min"
+   },
+   {
+    "task": "error_recovery",
+    "wire_bits": 176,
+    "json_bits": 1184,
+    "minified_json_bits": 744,
+    "ratio_vs_json": 0.14864864864864866,
+    "ratio_vs_minified": 0.23655913978494625,
+    "exact_slot_recovery": true,
+    "human_fallback": "[REPAIR] actor=executor tool=shell object=error constraint=sandbox provenance=tool_output uncertainty=0.80 priority=3"
+   },
+   {
+    "task": "state_sync",
+    "wire_bits": 176,
+    "json_bits": 1168,
+    "minified_json_bits": 728,
+    "ratio_vs_json": 0.1506849315068493,
+    "ratio_vs_minified": 0.24175824175824176,
+    "exact_slot_recovery": true,
+    "human_fallback": "[ASSERT] actor=coordinator tool=database object=state constraint=none provenance=memory uncertainty=0.00 priority=0"
+   },
+   {
+    "task": "uncertainty_query",
+    "wire_bits": 176,
+    "json_bits": 1112,
+    "minified_json_bits": 672,
+    "ratio_vs_json": 0.15827338129496402,
+    "ratio_vs_minified": 0.2619047619047619,
+    "exact_slot_recovery": true,
+    "human_fallback": "[QUERY] actor=reviewer tool=none object=evidence constraint=none provenance=web uncertainty=0.65 priority=0"
+   },
+   {
+    "task": "context_handoff",
+    "wire_bits": 176,
+    "json_bits": 1360,
+    "minified_json_bits": 832,
+    "ratio_vs_json": 0.12941176470588237,
+    "ratio_vs_minified": 0.21153846153846154,
+    "exact_slot_recovery": true,
+    "human_fallback": "[DELEGATE] actor=llm tool=delegate object=context constraint=budget_low provenance=peer_agent uncertainty=0.20 priority=0 deadline=15min"
+   },
+   {
+    "task": "human_approval_request",
+    "wire_bits": 176,
+    "json_bits": 1224,
+    "minified_json_bits": 784,
+    "ratio_vs_json": 0.1437908496732026,
+    "ratio_vs_minified": 0.22448979591836735,
+    "exact_slot_recovery": true,
+    "human_fallback": "[REQUEST] actor=executor tool=file_write object=file constraint=human_approval provenance=self uncertainty=0.40 priority=0"
+   }
+  ],
+  "mean_ratio_vs_json": 0.141211848663433,
+  "mean_ratio_vs_minified": 0.22708349263580874,
+  "all_exact": true,
+  "latency_delegation_task": {
+   "encode_us": 41.547871499915345,
+   "decode_us": 28.854706999936752,
+   "json_dumps_us": 10.888477499975124,
+   "json_loads_us": 17.18956900003832
+  }
+ },
+ "B6_bits": {
+  "mean_ratio_vs_json": 0.141211848663433,
+  "mean_ratio_vs_minified_json": 0.22708349263580874
+ },
+ "B7_repair": {
+  "n": 2000,
+  "corrupt_p": 0.3,
+  "initially_wrong": 613,
+  "recovered": 612,
+  "recovery_rate": 0.99836867862969,
+  "mean_repair_rounds": 1.0848287112561175
+ },
+ "B8_cross_arch": {
+  "agreement": 1.0,
+  "agree": 4000,
+  "n": 4000,
+  "linear_accuracy": 1.0,
+  "mlp_accuracy": 1.0,
+  "noise_sigma": 0.1,
+  "archs": [
+   "nearest-centroid (linear)",
+   "numpy MLP 16-128-64"
+  ]
+ },
+ "interop_broadcast": {
+  "broadcast": [
+   {
+    "receiver": "same_spec_llm",
+    "mode": "native",
+    "bits": 176,
+    "exact": true,
+    "decoded": "[DELEGATE] actor=planner tool=search object=task constraint=read_only provenance=self uncertainty=0.10 priority=2 deadline=30min"
+   },
+   {
+    "receiver": "older_codebook_small_model",
+    "mode": "string_table",
+    "bits": 456,
+    "exact": true,
+    "decoded": "[DELEGATE] actor=planner tool=search object=task constraint=read_only provenance=self uncertainty=0.10 priority=2 deadline=30min"
+   },
+   {
+    "receiver": "text_only_tool",
+    "mode": "text",
+    "bits": 1296,
+    "exact": true,
+    "decoded": "[DELEGATE] actor=planner tool=search object=task constraint=read_only provenance=self uncertainty=0.10 priority=2 deadline=30min"
+   },
+   {
+    "receiver": "human_fallback",
+    "mode": "text",
+    "bits": 1296,
+    "exact": true,
+    "decoded": "[DELEGATE] actor=planner tool=search object=task constraint=read_only provenance=self uncertainty=0.10 priority=2 deadline=30min"
+   }
+  ],
+  "broadcast_total_bits": 3224,
+  "json_to_each_bits": 5184,
+  "all_exact": true
+ },
+ "text_wins": {
+  "open_ended_reasoning_payload": {
+   "wire_bits": 4704,
+   "json_bits": 5712,
+   "ratio": 0.8235294117647058
+  },
+  "novel_vocabulary": {
+   "wire_bits": 600,
+   "json_bits": 1464,
+   "ratio": 0.4098360655737705
+  },
+  "boundary": "Text wins for open-ended reasoning, novel concepts with no codebook entry (escape strings cost ~JSON), nuance/argument, and any peer without the spec. Neuralese wins only for repeated typed coordination among spec-sharing agents."
+ },
+ "bars": {
+  "B1": true,
+  "B2": true,
+  "B3_rule": true,
+  "B3_learned": true,
+  "B4": true,
+  "B5": true,
+  "B6": true,
+  "B7": true,
+  "B8": true,
+  "B9": "not lane1 (Colab lane)",
+  "B10": "see test suite run in RESULTS.md"
+ }
+}

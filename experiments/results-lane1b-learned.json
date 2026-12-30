@@ -1,0 +1,657 @@
+{
+ "combo_space": {
+  "total": 7680,
+  "train_combos": 4608,
+  "heldout_unseen_combos": 3072,
+  "note": "every value seen; held-out = unseen combos"
+ },
+ "direction": "capability-first, unconstrained emergent protocol; translator/monitorability/stego dropped (B14 void)",
+ "main_D8": {
+  "train_steps": 4000,
+  "train_seconds": 64.8,
+  "iid_train_combos": {
+   "n": 4000,
+   "attr_accuracy": {
+    "family": 1.0,
+    "tool": 1.0,
+    "object": 1.0,
+    "constraint": 0.99975,
+    "priority": 1.0
+   },
+   "exact_match": 0.99975,
+   "exact_correct": 3999,
+   "decision_accuracy": 0.98175,
+   "decision_correct": 3927,
+   "uncertainty_mae": 0.06381625682115555,
+   "progress_mae": 0.05075611546635628,
+   "per_family_decision": {
+    "delegation": {
+     "accuracy": 0.980544747081712,
+     "correct": 756,
+     "n": 771
+    },
+    "tool_result_relay": {
+     "accuracy": 0.980440097799511,
+     "correct": 802,
+     "n": 818
+    },
+    "state_sync": {
+     "accuracy": 0.9842424242424243,
+     "correct": 812,
+     "n": 825
+    },
+    "plan_handoff": {
+     "accuracy": 0.9825986078886311,
+     "correct": 847,
+     "n": 862
+    },
+    "error_repair": {
+     "accuracy": 0.9806629834254144,
+     "correct": 710,
+     "n": 724
+    }
+   },
+   "decision_wrong": 73,
+   "confident_wrong_frac_of_wrong": 0.1780821917808219
+  },
+  "heldout_unseen_combos": {
+   "n": 4000,
+   "attr_accuracy": {
+    "family": 1.0,
+    "tool": 1.0,
+    "object": 1.0,
+    "constraint": 1.0,
+    "priority": 1.0
+   },
+   "exact_match": 1.0,
+   "exact_correct": 4000,
+   "decision_accuracy": 0.98075,
+   "decision_correct": 3923,
+   "uncertainty_mae": 0.06418255716562271,
+   "progress_mae": 0.050928790122270584,
+   "per_family_decision": {
+    "delegation": {
+     "accuracy": 0.9814385150812065,
+     "correct": 846,
+     "n": 862
+    },
+    "tool_result_relay": {
+     "accuracy": 0.9800266311584553,
+     "correct": 736,
+     "n": 751
+    },
+    "state_sync": {
+     "accuracy": 0.9920529801324504,
+     "correct": 749,
+     "n": 755
+    },
+    "plan_handoff": {
+     "accuracy": 0.9725,
+     "correct": 778,
+     "n": 800
+    },
+    "error_repair": {
+     "accuracy": 0.9783653846153846,
+     "correct": 814,
+     "n": 832
+    }
+   },
+   "decision_wrong": 77,
+   "confident_wrong_frac_of_wrong": 0.18181818181818182
+  },
+  "heldout_null_control": {
+   "n": 4000,
+   "attr_accuracy": {
+    "family": 0.2,
+    "tool": 0.132,
+    "object": 0.1275,
+    "constraint": 0.156,
+    "priority": 0.25975
+   },
+   "exact_match": 0.00025,
+   "exact_correct": 1,
+   "decision_accuracy": 0.345,
+   "decision_correct": 1380,
+   "uncertainty_mae": 0.4456780254840851,
+   "progress_mae": 0.46632927656173706,
+   "per_family_decision": {
+    "delegation": {
+     "accuracy": 0.37122969837587005,
+     "correct": 320,
+     "n": 862
+    },
+    "tool_result_relay": {
+     "accuracy": 0.340878828229028,
+     "correct": 256,
+     "n": 751
+    },
+    "state_sync": {
+     "accuracy": 0.2993377483443709,
+     "correct": 226,
+     "n": 755
+    },
+    "plan_handoff": {
+     "accuracy": 0.34375,
+     "correct": 275,
+     "n": 800
+    },
+    "error_repair": {
+     "accuracy": 0.3641826923076923,
+     "correct": 303,
+     "n": 832
+    }
+   },
+   "decision_wrong": 2620,
+   "confident_wrong_frac_of_wrong": 1.0
+  },
+  "heldout_shuffle_control": {
+   "n": 4000,
+   "attr_accuracy": {
+    "family": 0.203,
+    "tool": 0.1265,
+    "object": 0.1235,
+    "constraint": 0.176,
+    "priority": 0.2495
+   },
+   "exact_match": 0.00075,
+   "exact_correct": 3,
+   "decision_accuracy": 0.3635,
+   "decision_correct": 1454,
+   "uncertainty_mae": 0.3294530212879181,
+   "progress_mae": 0.32055315375328064,
+   "per_family_decision": {
+    "delegation": {
+     "accuracy": 0.4095127610208817,
+     "correct": 353,
+     "n": 862
+    },
+    "tool_result_relay": {
+     "accuracy": 0.3981358189081225,
+     "correct": 299,
+     "n": 751
+    },
+    "state_sync": {
+     "accuracy": 0.4066225165562914,
+     "correct": 307,
+     "n": 755
+    },
+    "plan_handoff": {
+     "accuracy": 0.4125,
+     "correct": 330,
+     "n": 800
+    },
+    "error_repair": {
+     "accuracy": 0.19831730769230768,
+     "correct": 165,
+     "n": 832
+    }
+   },
+   "decision_wrong": 2546,
+   "confident_wrong_frac_of_wrong": 0.9359780047132757
+  }
+ },
+ "channel_heldout_D8": {
+  "clean": {
+   "bits_per_message": 256,
+   "decision_accuracy": 0.98075,
+   "exact_match": 1.0,
+   "uncertainty_mae": 0.06418255716562271
+  },
+  "int8": {
+   "bits_per_message": 64,
+   "decision_accuracy": 0.98075,
+   "exact_match": 1.0,
+   "uncertainty_mae": 0.06419213116168976
+  },
+  "int4": {
+   "bits_per_message": 32,
+   "decision_accuracy": 0.9755,
+   "exact_match": 0.997,
+   "uncertainty_mae": 0.06577697396278381
+  },
+  "ternary": {
+   "bits_per_message": 16,
+   "decision_accuracy": 0.86,
+   "exact_match": 0.07375,
+   "uncertainty_mae": 0.1568344235420227
+  },
+  "gaussian_sigma_0.05": {
+   "decision_accuracy": 0.9745,
+   "exact_match": 0.97575
+  },
+  "gaussian_sigma_0.1": {
+   "decision_accuracy": 0.95625,
+   "exact_match": 0.68275
+  },
+  "gaussian_sigma_0.2": {
+   "decision_accuracy": 0.90475,
+   "exact_match": 0.171
+  },
+  "gaussian_sigma_0.3": {
+   "decision_accuracy": 0.845,
+   "exact_match": 0.04925
+  }
+ },
+ "emergence": {
+  "topographic_similarity_heldout": {
+   "spearman_rho": 0.3789753935103854,
+   "pairs": 29964
+  },
+  "disentanglement_heldout": {
+   "eta2_per_dim_x_attr": {
+    "dim0": {
+     "family": 0.626,
+     "tool": 0.002,
+     "object": 0.005,
+     "constraint": 0.012,
+     "priority": 0.008
+    },
+    "dim1": {
+     "family": 0.0,
+     "tool": 0.012,
+     "object": 0.003,
+     "constraint": 0.004,
+     "priority": 0.98
+    },
+    "dim2": {
+     "family": 0.626,
+     "tool": 0.009,
+     "object": 0.196,
+     "constraint": 0.005,
+     "priority": 0.004
+    },
+    "dim3": {
+     "family": 0.051,
+     "tool": 0.093,
+     "object": 0.003,
+     "constraint": 0.826,
+     "priority": 0.004
+    },
+    "dim4": {
+     "family": 0.05,
+     "tool": 0.015,
+     "object": 0.887,
+     "constraint": 0.003,
+     "priority": 0.003
+    },
+    "dim5": {
+     "family": 0.171,
+     "tool": 0.006,
+     "object": 0.768,
+     "constraint": 0.005,
+     "priority": 0.001
+    },
+    "dim6": {
+     "family": 0.006,
+     "tool": 0.063,
+     "object": 0.004,
+     "constraint": 0.884,
+     "priority": 0.003
+    },
+    "dim7": {
+     "family": 0.008,
+     "tool": 0.98,
+     "object": 0.007,
+     "constraint": 0.004,
+     "priority": 0.001
+    }
+   },
+   "best_dim_eta2_per_attr": {
+    "family": 0.626,
+    "tool": 0.98,
+    "object": 0.887,
+    "constraint": 0.884,
+    "priority": 0.98
+   },
+   "mean_best_dim_eta2": 0.871,
+   "linear_probe_accuracy": {
+    "family": 0.7105,
+    "tool": 0.741,
+    "object": 0.388,
+    "constraint": 0.388,
+    "priority": 0.546
+   },
+   "n": 4000,
+   "note": "eta2~1 one attr/dim = disentangled axis; spread = distributed/holistic code. Post-hoc only."
+  }
+ },
+ "scaffolding_withdrawal": {
+  "phase": "2000 extra steps, decision-action loss ONLY (attribute/continuous supervision withdrawn)",
+  "before_decision_accuracy": 0.98075,
+  "after_decision_accuracy": 0.98575,
+  "before_exact_match": 1.0,
+  "after_exact_match": 0.03,
+  "before_uncertainty_mae": 0.06418255716562271,
+  "after_uncertainty_mae": 0.1633986085653305,
+  "n": 4000
+ },
+ "transfer_iterative_sequence": {
+  "n_plans": 2000,
+  "steps_per_plan": 4,
+  "per_step_accuracy": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sequence_exact_match": 1.0,
+  "note": "protocol trained on single coordination states, never sequences; reused per step (family=plan_handoff), 4 messages/plan. Re-run on fresh main protocol: first runner pass evaluated after scaffolding-withdrawal drift (0.4%, confounded, discarded)."
+ },
+ "bandwidth_scaling_expanded": {
+  "state": "family5 x tool12 x object12 x constraint8 x actor8 x provenance8 x priority4 = 1,474,560 combos (~20.5 bits) + uncertainty + progress; fresh-sample held-out",
+  "D4": {
+   "decision_accuracy": 0.973,
+   "exact_match": 0.0015,
+   "exact_correct": 6,
+   "n": 4000,
+   "uncertainty_mae": 0.09579624980688095,
+   "int4_bits": 16,
+   "int4_exact_match": 0.00125,
+   "int4_decision_accuracy": 0.957,
+   "int8_bits": 32,
+   "int8_exact_match": 0.0015,
+   "train_seconds": 53.8
+  },
+  "D8": {
+   "decision_accuracy": 0.94125,
+   "exact_match": 0.99575,
+   "exact_correct": 3983,
+   "n": 4000,
+   "uncertainty_mae": 0.0811205729842186,
+   "int4_bits": 32,
+   "int4_exact_match": 0.86975,
+   "int4_decision_accuracy": 0.9355,
+   "int8_bits": 64,
+   "int8_exact_match": 0.99625,
+   "train_seconds": 59.0
+  },
+  "D16": {
+   "decision_accuracy": 0.971,
+   "exact_match": 0.99975,
+   "exact_correct": 3999,
+   "n": 4000,
+   "uncertainty_mae": 0.06360475718975067,
+   "int4_bits": 64,
+   "int4_exact_match": 0.99525,
+   "int4_decision_accuracy": 0.9665,
+   "int8_bits": 128,
+   "int8_exact_match": 0.99975,
+   "train_seconds": 91.5
+  },
+  "D32": {
+   "decision_accuracy": 0.97275,
+   "exact_match": 0.999,
+   "exact_correct": 3996,
+   "n": 4000,
+   "uncertainty_mae": 0.039191216230392456,
+   "int4_bits": 128,
+   "int4_exact_match": 0.99825,
+   "int4_decision_accuracy": 0.9705,
+   "int8_bits": 256,
+   "int8_exact_match": 0.999,
+   "train_seconds": 69.0
+  }
+ },
+ "population": {
+  "train_seconds": 120.9,
+  "steps": 16000,
+  "batch": 96,
+  "allowed_pairs": 24,
+  "n_agents": 6,
+  "dim": 8,
+  "heldout_pairs_never_trained_together": [
+   "0->1",
+   "1->0",
+   "2->3",
+   "3->2",
+   "4->5",
+   "5->4"
+  ],
+  "trained_pair_decision_accuracy_mean": 0.9724166666666667,
+  "trained_pair_exact_match_mean": 0.999375,
+  "heldout_pair_decision_accuracy_mean": 0.9750833333333334,
+  "heldout_pair_exact_match_mean": 0.9995833333333334,
+  "self_pair_decision_accuracy_mean": 0.9743333333333334,
+  "partner_generalization_ratio_decision": 1.002742308681121,
+  "partner_generalization_ratio_exact": 1.000208463623098,
+  "pair_matrix": {
+   "0->1": {
+    "decision_accuracy": 0.977,
+    "exact_match": 1.0
+   },
+   "0->2": {
+    "decision_accuracy": 0.9755,
+    "exact_match": 1.0
+   },
+   "0->3": {
+    "decision_accuracy": 0.974,
+    "exact_match": 0.9995
+   },
+   "0->4": {
+    "decision_accuracy": 0.9755,
+    "exact_match": 0.9995
+   },
+   "0->5": {
+    "decision_accuracy": 0.983,
+    "exact_match": 1.0
+   },
+   "1->0": {
+    "decision_accuracy": 0.977,
+    "exact_match": 0.9985
+   },
+   "1->2": {
+    "decision_accuracy": 0.963,
+    "exact_match": 0.999
+   },
+   "1->3": {
+    "decision_accuracy": 0.9595,
+    "exact_match": 1.0
+   },
+   "1->4": {
+    "decision_accuracy": 0.968,
+    "exact_match": 0.9995
+   },
+   "1->5": {
+    "decision_accuracy": 0.9705,
+    "exact_match": 0.9995
+   },
+   "2->0": {
+    "decision_accuracy": 0.981,
+    "exact_match": 0.9995
+   },
+   "2->1": {
+    "decision_accuracy": 0.9805,
+    "exact_match": 0.9995
+   },
+   "2->3": {
+    "decision_accuracy": 0.977,
+    "exact_match": 1.0
+   },
+   "2->4": {
+    "decision_accuracy": 0.9735,
+    "exact_match": 0.9995
+   },
+   "2->5": {
+    "decision_accuracy": 0.979,
+    "exact_match": 0.9995
+   },
+   "3->0": {
+    "decision_accuracy": 0.9775,
+    "exact_match": 0.9995
+   },
+   "3->1": {
+    "decision_accuracy": 0.972,
+    "exact_match": 0.999
+   },
+   "3->2": {
+    "decision_accuracy": 0.981,
+    "exact_match": 0.9995
+   },
+   "3->4": {
+    "decision_accuracy": 0.9775,
+    "exact_match": 0.9995
+   },
+   "3->5": {
+    "decision_accuracy": 0.98,
+    "exact_match": 1.0
+   },
+   "4->0": {
+    "decision_accuracy": 0.9585,
+    "exact_match": 0.9985
+   },
+   "4->1": {
+    "decision_accuracy": 0.9505,
+    "exact_match": 0.9985
+   },
+   "4->2": {
+    "decision_accuracy": 0.9725,
+    "exact_match": 0.998
+   },
+   "4->3": {
+    "decision_accuracy": 0.973,
+    "exact_match": 0.9995
+   },
+   "4->5": {
+    "decision_accuracy": 0.969,
+    "exact_match": 0.9995
+   },
+   "5->0": {
+    "decision_accuracy": 0.9675,
+    "exact_match": 1.0
+   },
+   "5->1": {
+    "decision_accuracy": 0.964,
+    "exact_match": 0.999
+   },
+   "5->2": {
+    "decision_accuracy": 0.981,
+    "exact_match": 0.999
+   },
+   "5->3": {
+    "decision_accuracy": 0.981,
+    "exact_match": 0.9995
+   },
+   "5->4": {
+    "decision_accuracy": 0.9695,
+    "exact_match": 1.0
+   }
+  },
+  "eval_n_per_pair": 2000
+ },
+ "turnover_onboarding": {
+  "checkpoints": {
+   "500": {
+    "newcomer_sends_decision_acc": 0.9131666666666667,
+    "newcomer_receives_decision_acc": 0.9708333333333332
+   },
+   "1000": {
+    "newcomer_sends_decision_acc": 0.9420000000000001,
+    "newcomer_receives_decision_acc": 0.9628333333333333
+   },
+   "2000": {
+    "newcomer_sends_decision_acc": 0.9511666666666666,
+    "newcomer_receives_decision_acc": 0.9683333333333333
+   },
+   "3000": {
+    "newcomer_sends_decision_acc": 0.96,
+    "newcomer_receives_decision_acc": 0.9693333333333335
+   },
+   "5000": {
+    "newcomer_sends_decision_acc": 0.9686666666666666,
+    "newcomer_receives_decision_acc": 0.9710000000000001
+   }
+  },
+  "train_seconds": 34.2,
+  "steps": 5000,
+  "population_frozen": true,
+  "reference_trained_pair_decision_accuracy": 0.9724166666666667
+ },
+ "latent_dialogue_plan": {
+  "state": "ordered 4-step plan (tool8 x object8 per step = 24 bits) + family + priority; D=4, int4-quantized both directions (STE training), noise sigma=0.03 in training",
+  "rounds_1": {
+   "n": 4000,
+   "plan_exact_match": 0.0,
+   "plan_exact_correct": 0,
+   "all_steps_correct": 0.0,
+   "per_step_accuracy": [
+    0.12925,
+    0.1235,
+    0.09525,
+    0.0145
+   ],
+   "family_accuracy": 0.9965,
+   "total_bits_int4_both_directions": 16,
+   "plan_exact_at_noise_sigma_0.1": 0.0,
+   "train_seconds": 66.3
+  },
+  "rounds_2": {
+   "n": 4000,
+   "plan_exact_match": 0.01175,
+   "plan_exact_correct": 47,
+   "all_steps_correct": 0.01175,
+   "per_step_accuracy": [
+    0.1185,
+    0.9925,
+    0.996,
+    0.114
+   ],
+   "family_accuracy": 1.0,
+   "total_bits_int4_both_directions": 48,
+   "plan_exact_at_noise_sigma_0.1": 0.00375,
+   "train_seconds": 115.6
+  },
+  "rounds_3": {
+   "n": 4000,
+   "plan_exact_match": 0.9405,
+   "plan_exact_correct": 3762,
+   "all_steps_correct": 0.94075,
+   "per_step_accuracy": [
+    0.99375,
+    0.997,
+    0.9525,
+    0.996
+   ],
+   "family_accuracy": 0.99975,
+   "total_bits_int4_both_directions": 80,
+   "plan_exact_at_noise_sigma_0.1": 0.29975,
+   "train_seconds": 163.7
+  },
+  "single_shot_D20_same_bits_as_R3": {
+   "n": 4000,
+   "plan_exact_match": 0.999,
+   "plan_exact_correct": 3996,
+   "all_steps_correct": 0.99925,
+   "per_step_accuracy": [
+    0.99975,
+    1.0,
+    1.0,
+    0.9995
+   ],
+   "family_accuracy": 0.99975,
+   "total_bits_int4_both_directions": 80,
+   "train_seconds": 71.4
+  }
+ },
+ "bits_comparison": {
+  "json_mean_bits": 1072.184,
+  "json_n": 1000,
+  "learned_D8_int8_bits": 64,
+  "ratio_vs_json_int8": 0.05969124702476441,
+  "learned_D8_int4_bits": 32,
+  "ratio_vs_json_int4": 0.029845623512382204,
+  "learned_D8_float32_bits": 256,
+  "ratio_vs_json_float32": 0.23876498809905763,
+  "lane1_grammar_bits": 176,
+  "lane1_grammar_ratio_vs_json_reported": 0.141,
+  "note": "JSON encodes same 5 attrs + uncertainty + progress (2dp). Lane1 grammar 176b encodes similar typed message with EXACT recovery + spec interoperability; learned recovery is approximate and pair/population-private unless co-trained. Learned wins bits/rate-flexibility/continuous state/noise grace; grammar wins exactness/audit/new-peer interop."
+ },
+ "bars": {
+  "B13_heldout_decision_ge_80pct": true,
+  "B13_heldout_exact_ge_80pct": true,
+  "B14": "VOID per Peter direction 2026-12-30 (dropped)",
+  "B15_emergence_reported": true,
+  "B17_partner_generalization_ge_70pct_of_cotrained": true,
+  "B18_bandwidth_scaling_4_8_16_32_measured": true
+ },
+ "wall_seconds": 941.8
+}

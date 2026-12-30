@@ -1,166 +1,83 @@
-# Neuralese — Latent-Space Agent Communication
+# Neuralese — learned vector protocols for AI-to-AI communication
 
-**Hypothesis: AI agents can communicate through low-dimensional continuous vectors instead of text tokens.**
+**Origin.** "Neuralese" is Andreas, Dragan & Klein, *Translating Neuralese*,
+ACL 2017 (arXiv:1704.06960): artificial protocols **learned** by neural
+networks cooperating through real-valued vector messages — not predefined
+conventions, grammars, or slot schemas. This repo follows that aim: agents
+set free to acquire their own vector protocol for general AI-to-AI use
+(delegation, tool results, state, plans, handoff, repair), not a maze
+simulation. There is no safety/monitorability guardrail at this stage and
+opacity is not a failure criterion; null/shuffle controls remain as science.
+(Microsoft's Dec 2026 position, noted factually: neuralese cited as an
+interpretability/safety risk with prohibition proposed; no deployed incident
+identified.)
 
-**Answer: Yes — with training. A 4-layer CNN learns an 8D protocol in 4,000 games (88-100% accuracy). A 70B LLM cannot discover it in one shot. The protocol is architecture-agnostic (works across CNN, LSTM, Attention) and deployable as a 298KB plugin.**
+Modern latent-communication work this sits next to: Coconut
+(arXiv:2412.06769), LatentMAS (arXiv:2511.20639), Cache-to-Cache
+(arXiv:2510.03215). Their numbers are paper claims, not ours.
 
-## Project Journey (June 2026)
+## v2 results (2026-12-30, denominators stated; full detail in REPORT.md)
 
-This project went through three phases:
+Preregistration: `PREREG.md` (bars B1–B18; B14 monitorability voided by
+project direction). Four independent lanes; disagreements are kept, not
+averaged away.
 
-### Phase 1: Supervised Autoencoders (Paths A, B, C) — FLAWED
-The original benchmarks claimed 97.5% exact match and 116,143% MI Gain. These were
-inflated by fixed-vocabulary overcapacity and shared-latent confounds. Path A/B used
-bottlenecks 17× wider than information content. Path C generated both agents' states
-from the same latent factors. All three have been corrected and re-benchmarked.
+| Lane | Verdict | Headline numbers |
+|---|---|---|
+| 1 — scaffolding + CLI (`neuralese_v2/`) | YELLOW-GREEN | Game control 98.2% (1948/1984), null 25.8%. Hand-designed grammar codec = scaffolding/fallback, **not** neuralese proper: round-trip 97/97, bit-flips rejected 1056/1056, real-task bits 0.141× JSON (176b vs 1112–1392b, 8/8 exact), repair 612/613, tests 24/24 |
+| 1B — learned core (`learned_neuralese/`) | GREEN (synthetic) | Held-out unseen combos: decision 98.1% (3923/4000), exact 100% (4000/4000); null exact 0.03%, shuffle 0.08%. Partner generalization ratio 1.003 (held-out pairs 97.5% vs trained 97.2%). Bandwidth: D8 exact 99.6%, D16 99.98% (D4 0.15%). int8 64b = 0.060× JSON (1072b). Tests 10/10. Single seed, synthetic clean state, no LLM in loop |
+| 2 — independent Gemini leg (`experiments/lane2-gemini/`) | YELLOW | Held-out 76.67% (920/1200) — preregistered ≥80% bar **missed** at 8D; 16D sweep 84.17% (505/600) clears. Unseen partner 74.5% (447/600); unseen combos 8.75% (105/1200), holistic. Tests 27/27 |
+| 3 — adversarial audit of v1 (`experiments/lane3-antigravity/`, `experiments/falsification_harness.py`) | Original NOT READY | v1 game plausible but near-vacuous: channel overcapacity 41–83×, untrained hash-NN 57.3%@8D / 98.1%@64D vs 25% chance, train/test Jaccard 0.958, "cross-arch 6/6" = 3 co-trained pairs, zero cross pairs, stranger decoder 0.000 |
+| 4 — Colab T4 LLM latent (`colab/`) | **YELLOW — scaled: Arm A 36.5% exact** | Scale leg 2026-12-30 (EOS-corrected eval): longer training SmolLM2-360M exact 187/512=36.52% vs corrected baseline 42/512=8.20%, null 0/256, shuffle 5/256; bigger 1.7B receiver 39/512=7.62% (bar missed); text baseline 7.03% (360M) / 63.28% (1.7B). See `colab/SCALE_REPORT.md` |
 
-### Phase 2: Maze RL (v1-v12) — FALSIFIED
-Twelve versions of an Observer→Navigator maze experiment. All failed because the
-Navigator had an alternative strategy (radar-based wall avoidance). The null-channel
-test proved the Observer's communication channel was unused (+8% over noise). Key
-insight: communication must be the ONLY path to reward.
+### The key open question: compositionality conflict
 
-### Phase 3: Referential Game — PROVEN
-The Sender reads raw function text, encodes it into 8D, and the Receiver identifies
-the target from 4 candidates using ONLY the vector. No radar, no recurrence, no
-alternative strategy. Result: 88-100% accuracy, null channel at chance (25%).
-This is the first genuine proof of emergent Neuralese communication.
+Lane 1B generalizes compositionally (unseen combos exact 100%, 4000/4000);
+Lane 2's protocol is holistic (unseen combos 8.75%, 105/1200). Task
+entropy, architecture, and training differ between the lanes, so which
+factor decides compositionality is **not settled**. Both results stand.
 
-## Current Results
+### General-use readiness: YELLOW
 
-| Benchmark | Result | Status |
-|-----------|--------|--------|
-| Referential game (8D, CNN) | 88-100% accuracy | ✅ PROVEN |
-| Minimum viable bottleneck | 3D (96 bits) | ✅ |
-| Optimal bottleneck | 8D (256 bits) | ✅ |
-| Candidate scaling | 4 max at 8D | ✅ |
-| Cross-architecture (CNN/LSTM/Attn) | 6/6 pairs work | ✅ |
-| Task routing (16D) | 97.8% accuracy | ✅ DEPLOYABLE |
-| Context compression (16D) | 55.6% exact, 2.8× savings | ✅ VIABLE |
-| LLM one-shot (Llama 70B) | 20% (chance) | ❌ FAILED |
-| LLM one-shot (GPT-OSS 120B) | 40% (marginal) | ⚠️ WEAK |
-| Maze RL (v1-v12) | Channel unused | ❌ FALSIFIED |
-| Original Path A/B/C claims | Inflated by confounds | ❌ CORRECTED |
+Demonstrated: a learned vector protocol for co-trained/population agents on
+synthetic general tasks at ~98% held-out, ~0.06–0.14× JSON bits, partner
+generalization within a population, null/shuffle collapse.
+Not demonstrated: open-ended semantics, novel vocabulary/entities, real LLM
+agents (Colab leg unproven), stranger populations, multi-turn open
+negotiation. Grammar/text still win exactness-by-construction,
+non-co-trained interop, and novel vocabulary.
 
-## Quick Start
+## Layout
+
+- `learned_neuralese/` — the learned core: `protocol.py` (sender/receiver
+  MLPs trained end-to-end, no hand-designed message semantics),
+  `population.py` (population training, turnover/onboarding, latent dialogue)
+- `neuralese_v2/` — scaffolding layer: typed grammar codec, interop
+  negotiation, repair dialogue, CLI (`python3 -m neuralese_v2 demo|encode|decode|validate|negotiate|bench`)
+- `tests/` — both suites: `python3 -m unittest discover -s tests`
+  (numpy required; protocol scaffolding itself is stdlib-only)
+- `experiments/` — per-lane results JSON + write-ups, Lane 2 summary,
+  Lane 3 falsification harness, learned-core experiment runner
+  (`learned_run_experiment.py`)
+- `colab/` — LLM latent driver (Qwen3-0.6B → 64D adaptive latent →
+  SmolLM2-360M, different family, FP16; recurrent latent rounds; Pythia-410M
+  partner arm). **YELLOW on real T4, bars missed** — see `colab/README.md`
+- `PREREG.md`, `REPORT.md` — preregistration and full lane report
+- v1 files (`referential_game.py`, `maze_*.py`, `hermes_plugin.py`, …) are
+  retained as historical diagnostics; Lane 3's audit of their claims is in
+  `experiments/lane3-antigravity/SUMMARY.md`. Communication must be the only
+  path to reward — the maze failed exactly because it wasn't.
+
+## Quick start
 
 ```bash
-pip install torch numpy matplotlib
-
-# The proof: referential game (2 minutes)
-python3 referential_game.py
-
-# Deployable plugin: train + demo (3 minutes)
-python3 hermes_plugin.py train
-python3 hermes_plugin.py demo
-
-# Exploration: bottleneck sweep (10 minutes)
-python3 exploration.py
-
-# Cross-architecture test (5 minutes)
-python3 xarch.py
+pip install numpy
+python3 -m unittest discover -s tests
+python3 -m neuralese_v2 demo
+echo '{"act":"delegate","tool":"search","object":"task","deadline_min":30}' \
+  | python3 -m neuralese_v2 encode
+python3 experiments/learned_run_experiment.py   # full Lane 1B rerun
 ```
-
-## File Map
-
-### Active (use these)
-| File | Purpose |
-|------|---------|
-| `referential_game.py` | The proof — referential game with CNN Sender → 8D → Receiver |
-| `hermes_plugin.py` | Deployable plugin — train, demo, test pipeline |
-| `exploration.py` | Systematic sweep: bottleneck dims, candidate counts |
-| `xarch.py` | Cross-architecture validation (CNN, LSTM, Attention) |
-| `applications_v2.py` | Task routing (97.8%) + context compression (55.6%) |
-
-### Diagnostic (run to understand failures)
-| File | Purpose |
-|------|---------|
-| `maze_audit.py` | Null-channel test + disentanglement on maze |
-| `maze_v12_independent.py` | Independent agents, GRU baseline, info plane |
-| `path_c_sync.py` | Corrected state sync with overlap sweep |
-| `path_b_stress.py` | Open vs closed vocabulary stress test |
-
-### Legacy (historical, known issues)
-| File | Original Claim | Issue |
-|------|---------------|-------|
-| `path_a_bridge_v3.py` | 97.5% exact match | Fixed vocab, 17× overcapacity |
-| `path_b_instructions.py` | 98.0% exact match | 6-way edit type is trivial |
-| `cross_model_test.py` | "Cross-model communication" | Text roundtrip, not latent |
-| `maze_navigator_v5.py` | "Emergent latents std 0.71" | Diversity loss noise, not signal |
-| `maze_navigator_v11.py` | Channel noise fix | Navigator ignores Observer |
-| `neuralese_bridge.py` | v2 embeddings bridge | Superseded by referential game |
-| `demo.py` | Bandwidth proof | Valid but limited scope |
-
-### LLM Integration (experimental)
-| File | Purpose |
-|------|---------|
-| `nv_game.py` | NVIDIA NIM referential game (Llama 70B: 20%) |
-| `llm_openrouter.py` | OpenRouter multi-model test (rate limited) |
-| `llm_multi_clean.py` | OpenRouter with correct model IDs |
-| `llm_referential.py` | Original LLM referential attempt |
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│ ACTIVE: Referential Game                                 │
-│                                                          │
-│ Sender (CNN)          Receiver                           │
-│ raw text → CNN        hash embeddings + 8D vector        │
-│   │                      │                               │
-│   ▼                      ▼                               │
-│ 8D Neuralese ────────► Categorical(4 candidates)        │
-│                                                          │
-│ Accuracy: 88-100%   Chance: 25%   Null: 25%             │
-└─────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────┐
-│ DEPLOYMENT: Hermes Plugin                                │
-│                                                          │
-│ LLM text → PyTorch Sender (4KB) → 8D vector             │
-│ 8D vector → PyTorch Receiver (4KB) → decoded text → LLM │
-│                                                          │
-│ The vector NEVER enters the LLM context window.          │
-│ Model: 298KB. Savings: 3-8× tokens.                      │
-└─────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────┐
-│ FAILED: Maze Observer→Navigator                          │
-│                                                          │
-│ Observer           Navigator                             │
-│ full map → 12D     radar + 12D → movement                │
-│                              ↘                           │
-│                    Navigator uses radar, ignores z       │
-│                    Null channel ≈ Neuralese (+8%)        │
-└─────────────────────────────────────────────────────────┘
-```
-
-## Key Design Insight
-
-**Communication must be the ONLY path to reward.** The maze failed because the
-Navigator could wall-avoid using its local radar. The referential game succeeds
-because the Receiver has no other information source — it must use the Sender's
-vector or guess randomly.
-
-This is the central lesson for any emergent communication experiment.
-
-## Known Limitations
-
-1. **LLMs cannot one-shot.** The protocol requires training (4,000+ games).
-LLM inference alone cannot discover it. Use trained PyTorch adapters.
-2. **Format-locked.** The trained encoder expects the exact text format it was
-trained on. Changing the prompt format degrades accuracy.
-3. **Candidate ceiling.** The 8D protocol maxes at ~4 candidates. More candidates
-require larger bottlenecks.
-4. **Synthetic data.** All training uses synthetic function descriptions. Real
-agent task traces would improve generalization.
-
-## Next Steps
-
-- [ ] Train on real Hermes `delegate_task` logs for production accuracy
-- [ ] Embedding-space injection: 8D → LLM residual stream (zero tokens)
-- [ ] Multi-agent broadcast: one Sender, N Receivers sharing one vector
-- [ ] Dec-POMDP with independently trained agents
 
 ## License
 

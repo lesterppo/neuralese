@@ -1,67 +1,64 @@
-# AGENTS.md — Neuralese Project Guide for AI Agents
+# AGENTS.md — Neuralese project guide for AI agents
 
-## What This Project Is
-Neuralese tests whether AI agents can communicate through low-dimensional
-continuous vectors (8-16D) instead of text tokens.
+## What this project is
+Neuralese in the original sense (Andreas, Dragan & Klein, ACL 2017,
+arXiv:1704.06960): **learned** real-valued vector protocols between AI
+agents, for general use (delegation, tool results, state, plans, handoff,
+repair) — not predefined grammars and not a maze simulation. Agents are set
+free to acquire their own protocol; there is no safety/monitorability
+guardrail at this stage and opacity is not a failure criterion.
+Null/shuffle controls are science and stay.
 
-## The Answer (as of June 2026)
-**Yes — with training.** A 4-layer CNN learns an 8D protocol in 4,000 games
-(88-100% accuracy). LLMs cannot discover it in one shot (20%). The protocol
-works across architectures (CNN, LSTM, Attention). It's deployable as a 298KB
-PyTorch model that achieves 3-8× token savings.
+## State as of v2 (2026-12-30) — read REPORT.md + PREREG.md first
+- `learned_neuralese/` learned core: GREEN on synthetic general tasks.
+  Held-out unseen combos decision 98.1% (3923/4000), exact 100% (4000/4000),
+  null exact 0.03%; partner ratio 1.003; D8 exact 99.6%, D16 99.98%;
+  int8 64b = 0.060× JSON. Single seed, synthetic clean state, no LLM.
+- `neuralese_v2/` grammar codec + CLI: scaffolding/fallback only, explicitly
+  not neuralese proper. Game control 98.2% (1948/1984), null 25.8%;
+  bits 0.141× JSON; tests 24/24 (learned suite 10/10).
+- Independent Lane 2 (Gemini) disagrees on compositionality: held-out
+  76.67% (920/1200), ≥80% bar missed at 8D, 16D 84.17% (505/600), unseen
+  combos 8.75% (105/1200) holistic vs Lane 1B exact 100%. **This conflict
+  is the key open question** — do not paper over it; see
+  `experiments/lane2-gemini/SUMMARY.md`.
+- Lane 3 adversarial audit: v1 general-use readiness NOT READY; game
+  near-vacuous (overcapacity 41–83×, hash-NN 57.3%@8D/98.1%@64D vs 25%
+  chance, train/test Jaccard 0.958, stranger decoder 0.000). See
+  `experiments/lane3-antigravity/SUMMARY.md` and
+  `experiments/falsification_harness.py` before citing any v1 number.
+- `colab/` LLM latent: **YELLOW, scaled** — Arm A longer training exact
+  187/512=36.52% (EOS-corrected; baseline corrected 42/512=8.20%), null
+  0/256, shuffle 5/256; Arm B 1.7B receiver 39/512=7.62% missed its bar;
+  text 18/256=7.03% (360M) vs 162/256=63.28% (1.7B) — latent>text only
+  for the small pair. See `colab/SCALE_REPORT.md`. Eval must truncate
+  generation at first EOS or exact-match is corrupted.
+- General-use readiness overall: YELLOW. Not demonstrated: open-ended
+  semantics, novel vocabulary, stranger populations,
+  multi-turn open negotiation.
 
-## Key Files to Read First
-1. `README.md` — Full project status, results table, architecture diagrams
-2. `referential_game.py` — The proof. Run this first: `python3 referential_game.py`
-3. `hermes_plugin.py` — Deployable pipeline: `python3 hermes_plugin.py train && demo`
+## Rules for working here
+- Denominators always: every accuracy claim carries n/N and its control
+  (null/shuffle/chance). A missed preregistered bar is reported missed.
+- Grammar/slots are eval scaffolding and fallback, never the forced message
+  format for the learned core; no hand-designed message semantics in
+  `learned_neuralese/`.
+- Communication must be the only path to reward in any game/diagnostic
+  (the v1 maze failed because the receiver had radar).
+- Watch channel overcapacity: state distinct messages vs channel bits
+  before calling anything emergence (Lane 3's main confound).
+- No credentials in the tree, ever. No local paths, account names, or
+  session IDs in committed files. Commit identity: noreply only.
+- Push only on the owner's explicit approval for this repo.
 
-## How to Run the Proof
+## Run
 ```bash
-cd ~/neuralese
-python3 referential_game.py
+pip install numpy
+python3 -m unittest discover -s tests        # both suites
+python3 -m neuralese_v2 demo                 # scaffolding CLI
+python3 experiments/learned_run_experiment.py  # Lane 1B full rerun
+python3 experiments/falsification_harness.py   # Lane 3 confound harness
 ```
-Expected: 88-100% accuracy, null channel ~25%. Training takes ~2 minutes.
-
-## Project Structure
-- **Active files** (production): `referential_game.py`, `hermes_plugin.py`, `exploration.py`, `xarch.py`, `applications_v2.py`
-- **Diagnostic files**: `maze_audit.py`, `maze_v12_independent.py`, `path_c_sync.py`, `path_b_stress.py`
-- **Legacy files** (known issues): `path_a_bridge_v3.py`, `path_b_instructions.py`, `cross_model_test.py`, `maze_navigator_v*.py`, `neuralese_bridge.py`, `demo.py`
-- **LLM test files**: `nv_game.py`, `llm_openrouter.py`, `llm_multi_clean.py`
-- **Trained models**: `models/neuralese_plugin.pt` (298KB)
-
-## What Works
-- Referential game: 88-100% emergence with 8D CNN
-- Minimum bottleneck: 3D (96 bits)
-- Cross-architecture: CNN, LSTM, Attention all work
-- Task routing: 97.8% from 16D vector
-- Context compression: 55.6% exact, 2.8× savings
-- Plugin deployment: 298KB model, 3-8× token savings
-
-## What Doesn't Work
-- LLM one-shot: Llama 70B gets 20% (chance). GPT-OSS 120B gets 40% (marginal)
-- Maze RL (v1-v12): Navigator ignores Observer, uses radar instead
-- Original Path A/B/C claims: inflated by fixed vocab + shared-latent confounds
-
-## Key Design Rule
-**Communication must be the ONLY path to reward.** If the Receiver has any
-alternative information source (radar, recurrence, partial text), it will
-use that instead of the channel. The referential game enforces this by
-giving the Receiver only hash embeddings that carry no semantic signal.
-
-## Training Requirements
-- Batch training (32 games/step) required; single-game REINFORCE fails
-- Gradient clipping needed to prevent weight explosion
-- 4,000+ epochs for convergence
-- Format must match between training and inference exactly
-- Higher dims (16D+) need 8,000+ epochs
-
-## APIs Available
-- NVIDIA NIM: `NVIDIA_API_KEY` in `~/.hermes/.env`. 60+ models. No rate limit.
-  Endpoint: `https://integrate.api.nvidia.com/v1/chat/completions`
-- OpenRouter: `OPENROUTER_API_KEY` in `~/.hermes/.env`. Free tier severely rate-limited.
-  Endpoint: `https://openrouter.ai/api/v1/chat/completions`
-
-## Git
-- Repo: `github.com/lesterppo/neuralese`
-- Branch: `main`
-- Remote: `origin`
+v1 entry points (`referential_game.py`, `hermes_plugin.py`, `xarch.py`,
+`maze_*.py`) are historical diagnostics needing torch; audit caveats above
+apply to their numbers.

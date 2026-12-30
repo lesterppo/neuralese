@@ -1,12 +1,7 @@
 import json, time, urllib.request, sys, os, re, numpy as np
 
-# Read OpenRouter key from .env
-KEY = ""
-with open(os.path.expanduser("~/.hermes/.env")) as f:
-    for line in f:
-        if line.startswith("OPENROUTER_API_KEY="):
-            KEY = line.strip().split("=", 1)[1]
-            break
+# OpenRouter key from environment (never commit keys)
+KEY = os.environ.get("OPENROUTER_API_KEY", "")
 if not KEY:
     print("No key"); sys.exit(1)
 

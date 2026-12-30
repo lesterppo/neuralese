@@ -1,0 +1,53 @@
+{
+ "applications_exact_fields_16d": {
+  "bits_needed": 13.64,
+  "channel_bits_nominal": 512,
+  "distinct_messages": 12800,
+  "overcapacity_x": 37.5
+ },
+ "bank_ambiguity": {
+  "expected_distinct_texts_in_800_bank": 72.0,
+  "p_at_least_one_of_3_distractors_duplicates_target": 0.0411,
+  "p_distractor_same_text_as_target": 0.0139,
+  "p_test_text_already_seen_in_train_bank": "~1.0 (same 72 texts)"
+ },
+ "injection": {
+  "bare_code_unsigned_instruction_accepted": true,
+  "envelope_without_valid_provenance_accepted": false,
+  "note": "compact code has no inspectable surface; provenance must live outside the learned vector"
+ },
+ "plugin_20func_8d": {
+  "bits_needed": 4.32,
+  "channel_bits_nominal": 256,
+  "distinct_messages": 20,
+  "overcapacity_x": 59.2
+ },
+ "referential_24tpl_x_3var_16d": {
+  "bits_needed": 6.17,
+  "channel_bits_nominal": 512,
+  "distinct_messages": 72,
+  "overcapacity_x": 83.0
+ },
+ "referential_24tpl_x_3var_8d": {
+  "bits_needed": 6.17,
+  "channel_bits_nominal": 256,
+  "distinct_messages": 72,
+  "overcapacity_x": 41.5
+ },
+ "stranger_decoder": {
+  "chance": 0.05,
+  "co_trained_acc": 1.0,
+  "messages": 20,
+  "stranger_acc": 0.0
+ },
+ "version_skew": {
+  "detected_and_fallback_rate_envelope": 1.0,
+  "silent_wrong_rate_bare_code": 0.509
+ },
+ "xarch_21tpl_x_2var_8d": {
+  "bits_needed": 5.39,
+  "channel_bits_nominal": 256,
+  "distinct_messages": 42,
+  "overcapacity_x": 47.5
+ }
+}

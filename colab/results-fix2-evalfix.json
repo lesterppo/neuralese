@@ -1,0 +1,247 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.14.1+cu130"
+  },
+  "fix2baseline_eval512_eosfix": {
+   "n": 512,
+   "exact_n": 42,
+   "exact": 0.082,
+   "field_acc": [
+    0.9863,
+    0.5254,
+    0.4062,
+    0.6055,
+    0.8281
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0481,
+    "toolresult": 0.0211,
+    "planhandoff": 0.137,
+    "errorrepair": 0.1167
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult cached few cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent docs beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done few model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few model gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait vaccine gamma"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "fix2baseline_null_eosfix": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.2578,
+    0.0195,
+    0.0273,
+    0.0547,
+    0.2656
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "planhandoff deploy early data beta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "planhandoff deploy early data beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "planhandoff deploy early data beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff deploy early data beta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "planhandoff deploy early data beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "planhandoff deploy early data beta"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "fix2baseline_shuffle_eosfix": {
+   "n": 256,
+   "exact_n": 2,
+   "exact": 0.0078,
+   "field_acc": [
+    0.2734,
+    0.0664,
+    0.0547,
+    0.0664,
+    0.2695
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0303,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "planhandoff resume middle tool alpha"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "toolresult auth_failed many web beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult auth_failed unknown cache beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "toolresult empty unknown web beta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult done few model beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "toolresult rate_limited many file delta"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "fix2baseline_bandwidth_eosfix": {
+   "4": {
+    "exact": 0.0,
+    "exact_n": 0,
+    "field_acc": [
+     0.9219,
+     0.1406,
+     0.1562,
+     0.2383,
+     0.8359
+    ]
+   },
+   "8": {
+    "exact": 0.0039,
+    "exact_n": 1,
+    "field_acc": [
+     0.9805,
+     0.1992,
+     0.1953,
+     0.3398,
+     0.8477
+    ]
+   },
+   "16": {
+    "exact": 0.0391,
+    "exact_n": 10,
+    "field_acc": [
+     0.9648,
+     0.3633,
+     0.3516,
+     0.4766,
+     0.8516
+    ]
+   },
+   "32": {
+    "exact": 0.0859,
+    "exact_n": 22,
+    "field_acc": [
+     0.9922,
+     0.4883,
+     0.3828,
+     0.5547,
+     0.8359
+    ]
+   },
+   "64": {
+    "exact": 0.0859,
+    "exact_n": 22,
+    "field_acc": [
+     0.9805,
+     0.5,
+     0.4336,
+     0.6211,
+     0.8203
+    ]
+   }
+  },
+  "fix2baseline_text_baseline": {
+   "n": 256,
+   "exact_n": 18,
+   "exact": 0.0703,
+   "field_acc": [
+    0.3477,
+    0.5938,
+    0.2344,
+    0.332,
+    0.3398
+   ],
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "result one tool cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "urgent merge user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "result zero tool model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "handoff resume data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "wait repair overflow alpha"
+    }
+   ],
+   "format": "4-shot extraction, unseen phrasing tpl3, no soft prefix"
+  },
+  "final": {
+   "note": "EOS-truncation corrected eval of scale adapters"
+  }
+ },
+ "started": 1798616249.9583437,
+ "lane": "scale",
+ "elapsed_s": 123.8
+}

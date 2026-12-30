@@ -10,10 +10,7 @@ import json, time, urllib.request, sys, os, re, numpy as np
 from pathlib import Path
 
 # ---- Setup ----
-with open(os.path.expanduser("~/.hermes/.env")) as f:
-    for line in f:
-        if "OPENROUTER_API_KEY" in line and not line.startswith("#"):
-            API_KEY=line.strip().split("=", 1)[1]; break
+API_KEY = os.environ.get("OPENROUTER_API_KEY", "")  # never commit keys
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "nousresearch/hermes-3-llama-3.1-405b:free"

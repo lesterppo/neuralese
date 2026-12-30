@@ -1,0 +1,478 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.14.1+cu130"
+  },
+  "armA_eval512_eosfix": {
+   "n": 512,
+   "exact_n": 187,
+   "exact": 0.3652,
+   "field_acc": [
+    0.998,
+    0.6152,
+    0.916,
+    0.7852,
+    0.8379
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3173,
+    "toolresult": 0.338,
+    "planhandoff": 0.363,
+    "errorrepair": 0.4417
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult not_found zero cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent repo beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume start data beta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few cache gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later alpha"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armA_null_eosfix": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.2383,
+    0.0234,
+    0.0156,
+    0.0391,
+    0.2656
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "errorrepair disk wait manual beta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "errorrepair disk wait manual beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "errorrepair disk wait manual beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "errorrepair disk wait manual beta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "errorrepair disk wait manual beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair disk wait manual beta"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armA_shuffle_eosfix": {
+   "n": 256,
+   "exact_n": 5,
+   "exact": 0.0195,
+   "field_acc": [
+    0.2695,
+    0.0508,
+    0.0664,
+    0.0742,
+    0.2852
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0196,
+    "toolresult": 0.0256,
+    "planhandoff": 0.0303,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "planhandoff research late tool alpha"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "toolresult timeout few db alpha"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult auth_failed zero cache beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "toolresult ok zero db beta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult done zero model beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "toolresult truncated few local delta"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armA_bandwidth_eosfix": {
+   "4": {
+    "exact": 0.0,
+    "exact_n": 0,
+    "field_acc": [
+     0.9922,
+     0.1094,
+     0.2461,
+     0.2852,
+     0.7422
+    ]
+   },
+   "8": {
+    "exact": 0.0,
+    "exact_n": 0,
+    "field_acc": [
+     0.9766,
+     0.168,
+     0.2148,
+     0.3633,
+     0.7461
+    ]
+   },
+   "16": {
+    "exact": 0.1094,
+    "exact_n": 28,
+    "field_acc": [
+     1.0,
+     0.5898,
+     0.7422,
+     0.3438,
+     0.7188
+    ]
+   },
+   "32": {
+    "exact": 0.3047,
+    "exact_n": 78,
+    "field_acc": [
+     1.0,
+     0.6094,
+     0.9414,
+     0.8008,
+     0.6719
+    ]
+   },
+   "64": {
+    "exact": 0.3633,
+    "exact_n": 93,
+    "field_acc": [
+     1.0,
+     0.6289,
+     0.9336,
+     0.7969,
+     0.8281
+    ]
+   }
+  },
+  "armA_text_baseline": {
+   "n": 256,
+   "exact_n": 18,
+   "exact": 0.0703,
+   "field_acc": [
+    0.3477,
+    0.5938,
+    0.2344,
+    0.332,
+    0.3398
+   ],
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "result one tool cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "urgent merge user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "result zero tool model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "handoff resume data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "wait repair overflow alpha"
+    }
+   ],
+   "format": "4-shot extraction, unseen phrasing tpl3, no soft prefix"
+  },
+  "armB_eval512_eosfix": {
+   "n": 512,
+   "exact_n": 39,
+   "exact": 0.0762,
+   "field_acc": [
+    0.9668,
+    0.4297,
+    0.4414,
+    0.4746,
+    0.7812
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0481,
+    "toolresult": 0.1479,
+    "planhandoff": 0.0274,
+    "errorrepair": 0.075
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error some cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation notify normal user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult empty one model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff pause middle system delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running some cache gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair conflict wait thrice alpha"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armB_null_eosfix": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.2578,
+    0.0195,
+    0.0273,
+    0.0547,
+    0.2969
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "planhandoff escalate final data gamma"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "planhandoff escalate final data gamma"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "planhandoff escalate final data gamma"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff escalate final data gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "planhandoff escalate final data gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "planhandoff escalate final data gamma"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armB_shuffle_eosfix": {
+   "n": 256,
+   "exact_n": 1,
+   "exact": 0.0039,
+   "field_acc": [
+    0.2539,
+    0.0391,
+    0.0391,
+    0.0586,
+    0.2695
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0128,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult not_found one web beta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "planhandoff deploy late service alpha"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "planhandoff pause late system gamma"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "toolresult running some cache gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult partial some cache beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "toolresult cancelled few model beta"
+    }
+   ],
+   "eval_fix": "truncate at first EOS"
+  },
+  "armB_bandwidth_eosfix": {
+   "4": {
+    "exact": 0.0,
+    "exact_n": 0,
+    "field_acc": [
+     0.8789,
+     0.1562,
+     0.1133,
+     0.1836,
+     0.2188
+    ]
+   },
+   "8": {
+    "exact": 0.0078,
+    "exact_n": 2,
+    "field_acc": [
+     0.9766,
+     0.332,
+     0.2461,
+     0.2344,
+     0.5078
+    ]
+   },
+   "16": {
+    "exact": 0.0039,
+    "exact_n": 1,
+    "field_acc": [
+     0.9648,
+     0.3242,
+     0.2031,
+     0.2266,
+     0.7734
+    ]
+   },
+   "32": {
+    "exact": 0.0156,
+    "exact_n": 4,
+    "field_acc": [
+     0.9766,
+     0.332,
+     0.2227,
+     0.2969,
+     0.7812
+    ]
+   },
+   "64": {
+    "exact": 0.0781,
+    "exact_n": 20,
+    "field_acc": [
+     0.9648,
+     0.4375,
+     0.4102,
+     0.457,
+     0.793
+    ]
+   }
+  },
+  "armB_text_baseline": {
+   "n": 256,
+   "exact_n": 162,
+   "exact": 0.6328,
+   "field_acc": [
+    0.9531,
+    0.9297,
+    0.7227,
+    0.6797,
+    0.7695
+   ],
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "result cache empty one delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult model zero beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait alpha"
+    }
+   ],
+   "format": "4-shot extraction, unseen phrasing tpl3, no soft prefix"
+  },
+  "final": {
+   "note": "EOS-truncation corrected eval of scale adapters"
+  }
+ },
+ "started": 1798615647.976683,
+ "lane": "scale",
+ "elapsed_s": 391.2
+}

@@ -1,5 +1,5 @@
 # Neuralese v2 preregistration (2026-12-30, before any v2 training)
-Baseline pinned: lesterppo/neuralese HEAD 7d483fa. Peter approved all four lanes; NO push without separate approval.
+Baseline pinned: lesterppo/neuralese HEAD 7d483fa. Peter approved all four lanes; pushes only on Peter's explicit approval (v2 pushed 46791003; both-legs update approved 2026-12-30 after Leg 1 + Leg 2 verification). Account names/session IDs scrubbed from this vendored copy; bars unchanged.
 ## Bars (missed = reported missed)
 B1 Baseline reproduction: referential game >=80% (4 cand, chance 25%), null channel 15-35%.
 B2 Codec: v2 wire round-trip exact for typed messages (grammar slots), checksum rejects 100% single-bit flips in test set.
@@ -42,3 +42,54 @@ S4 Valid text baseline exact reported n=256; latent>text claimed only if best la
 S5 Null and shuffle exact each <=2% at best arm (n=256).
 S6 Bandwidth curve at best arm reported 4/8/16/32/64D n=256; monotonicity reported as measured.
 Push authorized after scale completes + merged tree updated/verified; if scale BLOCKS, do not push stale tree.
+
+## Amendment 2026-12-30 20:34 HKT Leg-2 scale-further + seed 2 (BEFORE any Leg-2 training)
+Peter direction carried: set free, general AI use, no safety/monitorability guardrail, honest denominators, flag override carries. Baseline Arm A (scale leg): Qwen3-0.6B -> 64D tanh z -> 16 soft embeddings -> SmolLM2-360M-Instruct FP16 T4, 2400 steps bs64 lr 8e-4 cosine, seed 20261230, exact 187/512=36.52% corrected-EOS eval (raw eval had EOS bug; corrected eval ONLY in Leg 2), fields kind/action/level/scope/channel .998/.615/.916/.785/.838, null 0/256, shuffle 5/256, loss ->0.0044, 2326s train. Valid 4-shot text baseline 360M 18/256=7.03%. S3>=50% MISSED in scale leg; single seed (seed 2 lost to reclaim).
+Recipe Leg 2 (both seeds identical except seed): same pair/architecture/bs64/lr peak 8e-4, fresh training, cap 4800 steps (2x Arm A examples, cosine stretched to cap), prefix weights [1,1,2,3,9]->[1,1,1,2,11] over 4/8/16/32/64D (64D share 56%->69%; disclosed change, attribution approximate), checkpoint corrected-EOS eval n=256 (eval seed 99) every 600 steps. Plateau stop: after step 2400, stop if 3 consecutive checkpoints fail to beat best checkpoint exact by >=2/256, or checkpoint exact >=50% (S3 hit, confirm at n=512), or 4800 cap. Headline = best checkpoint (by ckpt n=256) evaluated n=512; selection on the 256 subset of the 512 eval items disclosed as mild selection bias; final-step adapter also evaluated n=512 if different. Seed 1 = 20261230 (same as Arm A), seed 2 = 777 (init+data; eval items identical).
+Bars (missed = reported missed):
+T1/S3 CARRIED UNCHANGED: best seed-1 exact >=50% on held-out n=512. Not re-barred down after the scale-leg miss; original B9 target stands.
+T2 Improvement: seed-1 exact n=512 > 36.52% (Arm A), delta reported with denominators.
+T3 Seed replication: seed-2 exact n=512 >=25% and |seed1-seed2| exact delta + per-field both seeds reported (variance estimate n=2 seeds only).
+T4 Controls at seed-1 best checkpoint: null and shuffle exact each <=2% (n=256); bandwidth 4/8/16/32/64D exact n=256 reported as measured.
+T5 Valid text baseline re-run same 4-shot format n=256; latent>text claimed only if seed-1 latent beats it.
+Infra: Colab T4 FP16 never BF16, isolated registry, start one account ONE fallback account, provisioning cap ~60min spaced retries; checkpoint/results pulled incrementally; if capacity BLOCKED or session reclaimed, banked phases only, no numbers claimed for lost phases. Kaggle NOT authorized. No push; merged/ untouched (coordinator merges).
+
+## Amendment 2026-12-30 Leg 1 compositionality conflict (before any Leg-1 runs)
+Peter direction stands: set free, general AI, no safety guardrail, honest
+denominators. Conflict: Lane1B unseen-combos exact 100% (4000/4000),
+decision 98.1% (3923/4000) vs Lane2 Gemini unseen-combos 8.75%
+(105/1200), held-out (75% seen combos) 76.67% (920/1200).
+Design: unified numpy framework, both tasks x both setups (swap),
+then one-factor-at-a-time ablations from each lane baseline toward the
+other. >=3 seeds for decisive cells. Metrics every cell: unseen-combo
+exact + decision (decision head where the setup has one; otherwise
+decision derived deterministically from decoded attrs, definition in
+report), seen-combo exact, per-factor accuracy, topographic similarity
+(Spearman, meaning Hamming vs message Euclidean), per-factor linear
+probe accuracy, null (zero) and shuffle controls. Denominators on
+every number. Local VM CPU.
+Definitions fixed in advance: compositional = unseen exact >=80%;
+holistic = unseen exact <=30% while seen exact >=80% (a cell with
+seen exact <80% is undertrained/inconclusive on compositionality,
+not holistic); intermediate otherwise.
+Bars (missed = reported missed):
+C1 Replication in unified framework: Lane1B task+setup unseen exact
+>=90% and Gemini task+setup unseen exact <=30% (means over 3 seeds).
+If missed, framework mismatch is investigated before attribution.
+C2 Swap: both swapped cells reported; setup-determines claimed only if
+Gemini-task+Lane1B-setup >=80% AND Lane1B-task+Gemini-setup <=30%
+(with seen >=80%); task-determines claimed only if the reverse
+pattern holds; anything else = interaction, stated as such.
+C3 Single-factor attribution: a factor is called decisive only if
+flipping it alone (all else at lane baseline) moves mean unseen exact
+by >=40 points or across the 50% line, over >=3 seeds, with seen
+exact >=80% in both cells. Smaller moves = contributing, not decisive.
+C4 Controls: null and shuffle unseen exact each <=5% in every cell
+reported as compositional or holistic.
+C5 Topographic similarity and probe accuracy are diagnostics with no
+pass bar; "disentangled" claimed only if mean per-factor linear probe
+>=80% on unseen combos.
+C6 Gemini Task independent replication of the decisive
+cell: agreement = mean unseen exact within 15 points of local cell;
+if route/quota blocks, labelled BLOCKED with reason, no account switch.
+No push; merged/ untouched (coordinator merges).

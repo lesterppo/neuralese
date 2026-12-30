@@ -1,0 +1,416 @@
+{
+  "spec": {
+    "combos": {
+      "family": 6,
+      "slot_a": 4,
+      "slot_b": 4,
+      "total": 96
+    },
+    "input_dim": 26,
+    "hidden_dim": 64,
+    "msg_dim": 8,
+    "population": {
+      "senders": 4,
+      "receivers": 4,
+      "trained_pairs": 12
+    },
+    "steps": 1800,
+    "batch_size": 64,
+    "adam_lr": 0.005,
+    "grad_clip": 5.0,
+    "nuisance_std": 0.15,
+    "channel_noise_std": 0.02,
+    "eval_episodes_per_pair": 200,
+    "eval_total_per_metric": 2400,
+    "random_split_seed": 123,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "S",
+      "R"
+    ]
+  },
+  "runs": [
+    {
+      "condition": "S",
+      "seed": 0,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 83,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 96,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 0,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 2,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2400,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 748,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 1175,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.034583333333333334,
+        "unseen_int8_exact": 0.04,
+        "unseen_null_exact": 0.0,
+        "unseen_shuffle_exact": 0.0008333333333333334,
+        "unseen_family": 1.0,
+        "unseen_slot_a": 0.31166666666666665,
+        "unseen_slot_b": 0.4895833333333333
+      }
+    },
+    {
+      "condition": "S",
+      "seed": 1,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 35,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 41,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 0,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 2,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2400,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 685,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 839,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.014583333333333334,
+        "unseen_int8_exact": 0.017083333333333332,
+        "unseen_null_exact": 0.0,
+        "unseen_shuffle_exact": 0.0008333333333333334,
+        "unseen_family": 1.0,
+        "unseen_slot_a": 0.28541666666666665,
+        "unseen_slot_b": 0.34958333333333336
+      }
+    },
+    {
+      "condition": "S",
+      "seed": 2,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 73,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 60,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 0,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 5,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2400,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 807,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 802,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.030416666666666668,
+        "unseen_int8_exact": 0.025,
+        "unseen_null_exact": 0.0,
+        "unseen_shuffle_exact": 0.0020833333333333333,
+        "unseen_family": 1.0,
+        "unseen_slot_a": 0.33625,
+        "unseen_slot_b": 0.33416666666666667
+      }
+    },
+    {
+      "condition": "R",
+      "seed": 0,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 1958,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 1984,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 29,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 93,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2143,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 2252,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 2257,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.8158333333333333,
+        "unseen_int8_exact": 0.8266666666666667,
+        "unseen_null_exact": 0.012083333333333333,
+        "unseen_shuffle_exact": 0.03875,
+        "unseen_family": 0.8929166666666667,
+        "unseen_slot_a": 0.9383333333333334,
+        "unseen_slot_b": 0.9404166666666667
+      }
+    },
+    {
+      "condition": "R",
+      "seed": 1,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 2153,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 2166,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 0,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 106,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2266,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 2391,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 2296,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.8970833333333333,
+        "unseen_int8_exact": 0.9025,
+        "unseen_null_exact": 0.0,
+        "unseen_shuffle_exact": 0.04416666666666667,
+        "unseen_family": 0.9441666666666667,
+        "unseen_slot_a": 0.99625,
+        "unseen_slot_b": 0.9566666666666667
+      }
+    },
+    {
+      "condition": "R",
+      "seed": 2,
+      "seen_exact": {
+        "correct": 2400,
+        "total": 2400
+      },
+      "unseen_exact": {
+        "correct": 2061,
+        "total": 2400
+      },
+      "unseen_int8_exact": {
+        "correct": 2083,
+        "total": 2400
+      },
+      "unseen_null_exact": {
+        "correct": 58,
+        "total": 2400
+      },
+      "unseen_shuffle_exact": {
+        "correct": 96,
+        "total": 2400
+      },
+      "unseen_per_factor": {
+        "family": {
+          "correct": 2195,
+          "total": 2400
+        },
+        "slot_a": {
+          "correct": 2187,
+          "total": 2400
+        },
+        "slot_b": {
+          "correct": 2392,
+          "total": 2400
+        }
+      },
+      "rates": {
+        "seen_exact": 1.0,
+        "unseen_exact": 0.85875,
+        "unseen_int8_exact": 0.8679166666666667,
+        "unseen_null_exact": 0.024166666666666666,
+        "unseen_shuffle_exact": 0.04,
+        "unseen_family": 0.9145833333333333,
+        "unseen_slot_a": 0.91125,
+        "unseen_slot_b": 0.9966666666666667
+      }
+    }
+  ],
+  "summary": {
+    "S": {
+      "seen_exact_mean": 1.0,
+      "unseen_exact_mean": 0.02652777777777778,
+      "unseen_int8_exact_mean": 0.027361111111111114,
+      "unseen_null_exact_mean": 0.0,
+      "unseen_shuffle_exact_mean": 0.00125,
+      "unseen_family_mean": 1.0,
+      "unseen_slot_a_mean": 0.3111111111111111,
+      "unseen_slot_b_mean": 0.39111111111111113,
+      "pooled": {
+        "seen_exact": {
+          "correct": 7200,
+          "total": 7200
+        },
+        "unseen_exact": {
+          "correct": 191,
+          "total": 7200
+        },
+        "unseen_int8_exact": {
+          "correct": 197,
+          "total": 7200
+        },
+        "unseen_null_exact": {
+          "correct": 0,
+          "total": 7200
+        },
+        "unseen_shuffle_exact": {
+          "correct": 9,
+          "total": 7200
+        },
+        "unseen_family": {
+          "correct": 7200,
+          "total": 7200
+        },
+        "unseen_slot_a": {
+          "correct": 2240,
+          "total": 7200
+        },
+        "unseen_slot_b": {
+          "correct": 2816,
+          "total": 7200
+        }
+      }
+    },
+    "R": {
+      "seen_exact_mean": 1.0,
+      "unseen_exact_mean": 0.8572222222222222,
+      "unseen_int8_exact_mean": 0.8656944444444443,
+      "unseen_null_exact_mean": 0.012083333333333333,
+      "unseen_shuffle_exact_mean": 0.04097222222222222,
+      "unseen_family_mean": 0.9172222222222223,
+      "unseen_slot_a_mean": 0.9486111111111111,
+      "unseen_slot_b_mean": 0.9645833333333332,
+      "pooled": {
+        "seen_exact": {
+          "correct": 7200,
+          "total": 7200
+        },
+        "unseen_exact": {
+          "correct": 6172,
+          "total": 7200
+        },
+        "unseen_int8_exact": {
+          "correct": 6233,
+          "total": 7200
+        },
+        "unseen_null_exact": {
+          "correct": 87,
+          "total": 7200
+        },
+        "unseen_shuffle_exact": {
+          "correct": 295,
+          "total": 7200
+        },
+        "unseen_family": {
+          "correct": 6604,
+          "total": 7200
+        },
+        "unseen_slot_a": {
+          "correct": 6830,
+          "total": 7200
+        },
+        "unseen_slot_b": {
+          "correct": 6945,
+          "total": 7200
+        }
+      }
+    }
+  }
+}

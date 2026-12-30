@@ -1,8 +1,10 @@
-# Colab LLM latent leg — YELLOW — real T4 proof, prereg bars missed
+# Colab LLM latent leg — YELLOW — Arm A 36.52% best, Leg 2 NEGATIVE
 
-**Status: YELLOW on real T4 (rerun 2026-12-30), prereg bars missed.**
-Exact 35/512=6.84%, null 0/256, shuffle 2/256, partner 0/256.
-Merged driver_4b.py is fix2; banked driver had NaN + no-EOS bugs.
+**Status: YELLOW on real T4. Best citable number: Arm A exact
+187/512=36.52% (scale leg, EOS-corrected). Leg-2 scale-further recipe
+regressed (59/512=11.52%, seed-fragile); S3 ≥50% missed again; no scale
+improvement claimed.** History below: first rerun exact 35/512=6.84%
+(null 0/256, shuffle 2/256, partner 0/256); driver_4b.py is fix2.
 
 History: the first two attempts were BLOCKED-capacity — 12/12 provision
 attempts returned gpu-unavailable across two windows; nothing ran on a T4,
@@ -40,3 +42,17 @@ Sessions torn down verified, active account restored. Full detail in lane COLAB_
 See SCALE_REPORT.md. Arm A exact 187/512=36.52% EOS-corrected
 (baseline corrected 42/512=8.20%); Arm B 1.7B receiver 39/512=7.62%.
 Drivers: driver_scale.py (EOS fix applied), eval_eosfix.py.
+
+## Leg 2 — scale Arm A further + seed 2: NEGATIVE (2026-12-30)
+See SCALE2_REPORT.md; driver `driver_leg2.py`, results `results-leg2.json`.
+Prereg amended before training, S3>=50% carried unchanged and MISSED
+again. Seed 1 (4800 steps bs64, prefix weights [1,1,1,2,11]): best
+checkpoint exact 59/512=11.52% (fields .951/.690/.682/.850/.238 — channel
+collapsed), final 55/512=10.74%; null 0/256, shuffle 2/256; bandwidth
+monotonic 4D 0, 8D 0, 16D 4/256, 32D 24/256, 64D 36/256; text baseline
+18/256=7.03%. Seed 2 diverged (0/256 at ckpt 600/1200) then session
+reclaimed — no seed-2 eval512 claimed, variance not estimable, recipe
+seed-fragile. Arm A 187/512=36.52% remains best. Recommended next (not
+run): exact Arm A recipe seed 2, and/or low-LR continue Arm A adapter
+with channel-weighted loss. Adapter checkpoints not vendored (sha256 in
+SCALE2_REPORT.md).

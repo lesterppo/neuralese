@@ -19,9 +19,11 @@ Population 4×4 (12 trained pairs, 4 unseen), msg_dim=8, 1 round,
 - Unseen partner zero-shot: 74.5% (447/600).
 - **Unseen compositional combos: 8.75% (105/1200) — holistic protocol,
   compositional generalization essentially absent.** This directly
-  conflicts with Lane 1B (unseen combos exact 100%, 4000/4000) and is the
-  key open question of v2: task entropy/architecture/training differ
-  between lanes; which factor decides compositionality is not settled.
+  conflicts with Lane 1B (unseen combos exact 100%, 4000/4000).
+  **Settled 2026-12-30 (Leg 1): split structure / interaction coverage**
+  — this lane's structured pair holdout vs Lane 1B's random holdout;
+  see ../../COMPOSITIONALITY_REPORT.md. (At lane time this was v2's key
+  open question.)
 - Cross-architecture receiver: zero-shot 2.0% (6/300); few-shot (200 steps,
   frozen sender) 78.0% (234/300). Protocol is a population convention,
   not universal.

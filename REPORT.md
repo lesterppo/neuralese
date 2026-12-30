@@ -2,35 +2,39 @@
 
 Origin: Andreas, Dragan & Klein, "Translating Neuralese", ACL 2017 (arXiv:1704.06960) — artificial protocols learned by neural networks cooperating, real-valued vector messages, not predefined conventions. Modern latent work: Coconut (arXiv:2412.06769), LatentMAS (arXiv:2511.20639), Cache-to-Cache (arXiv:2510.03215) — their numbers are paper claims, not ours. Microsoft's Dec 2026 position noted factually: neuralese cited as interpretability/safety risk, prohibition proposed; no deployed incident identified. Peter's direction 2026-12-30: set free the AI with neuralese, no safety guardrail at this stage; general use among AI, not maze simulation. Opacity is not a failure criterion. Null/shuffle controls remain as science.
 
-Baseline pinned lesterppo/neuralese HEAD 7d483fa. Preregistration + amendments: PREREG.md (B1-B18; B14 monitorability voided by Peter direction). NO PUSH — awaiting Peter's separate approval.
+Baseline pinned lesterppo/neuralese HEAD 7d483fa. Preregistration + amendments: PREREG.md (B1-B18, S1-S6, Leg-2 T1-T5, Leg-1 C1-C6; B14 monitorability voided by Peter direction). v2 pushed 46791003; both-legs update (Leg 1 compositionality settled + Leg 2 scale-further NEGATIVE) approved by Peter 2026-12-30 after both legs verified — see BOTH_REPORT.md, COMPOSITIONALITY_REPORT.md, colab/SCALE2_REPORT.md.
 
 ## Verdicts per lane (denominators)
 - Lane 1 Muse VM scaffolding: YELLOW-GREEN. Game control 98.2% (1948/1984), null 25.8%. Hand-designed grammar codec demoted to scaffolding/fallback (not neuralese proper): round-trip 97/97, bit-flips rejected 1056/1056, real-task bits ratio 0.141 vs JSON (176b vs 1112-1392b, 8/8 exact), repair 612/613, tests 24/24 clean-copy.
 - Lane 1B Muse VM learned core: GREEN on synthetic general tasks. Held-out unseen combos decision 98.1% (3923/4000), exact 100% (4000/4000); null exact 0.03%, shuffle 0.08%. Population partner generalization ratio 1.003 (held-out pairs 97.5% vs trained 97.2%, B17 pass). Bandwidth (1.47M combos): D4 exact 0.15%, D8 99.6%, D16 99.98%, D32 99.9% (B18). Turnover newcomer 96.9/97.1%. Latent dialogue 3 rounds 94.1% @80b but single-shot D20 same bits 99.9% — rounds don't beat width. Text-withdrawal: decision 98.6%, exact-state collapses 100->3.0% (protocol discards unrewarded info). Bits int8 64b ratio 0.060 vs JSON 1072b. Tests 10/10. Single seed, synthetic clean state, no LLM in loop.
-- Lane 2 Gemini Task independent: YELLOW, capability NOT-YET at 8D bar. Learned population held-out 76.67% (920/1200) vs B13 >=80% MISS; null 10/1200, shuffle 22/1200. 16D sweep 84.17% (505/600) clears. Unseen partner 74.5% (447/600); unseen combos 8.75% (105/1200) holistic — compositionality absent, opposite of Lane1B (task entropy/architecture differ; both reported). Cross-arch zero-shot 6/300, few-shot 234/300. Patch hash-verified, tests 27/27 locally, bench byte-identical rerun. Nothing pushed.
+- Lane 2 Gemini Task independent: YELLOW, capability NOT-YET at 8D bar. Learned population held-out 76.67% (920/1200) vs B13 >=80% MISS; null 10/1200, shuffle 22/1200. 16D sweep 84.17% (505/600) clears. Unseen partner 74.5% (447/600); unseen combos 8.75% (105/1200) holistic under structured pair holdout — Leg 1 settled this vs Lane1B as split structure/interaction coverage (see amendment). Cross-arch zero-shot 6/300, few-shot 234/300. Patch hash-verified, tests 27/27 locally, bench byte-identical rerun.
 - Lane 3 Antigravity adversarial: general-use readiness of ORIGINAL repo NOT READY/not demonstrated; game plausible but near-vacuous. Overcapacity 41-83x, untrained hash-NN 57.3%@8D/98.1%@64D vs 25% chance, train/test Jaccard 0.958, cross-arch 6/6 actually 3 co-trained pairs zero cross pairs, stranger decoder 0.000. Zero Gemini quota draw (agy usage 100% before/after, reset 2026-12-30T21:42:30Z), DeepSeek-v4-pro in-VM thinker, artifacts sha256-verified. Execution-risk flag mid-leg: plain-text audit only thereafter, headline numbers not reproduced by running scripts.
 - Lane 4/4B Colab T4 LLM latent: **YELLOW — real T4 proof, prereg bars missed** Rerun completed 2026-12-30 on real T4; see Coordinator amendment at end. Earlier attempts BLOCKED-capacity 12/12. Driver banked unconstrained: Qwen3-0.6B -> 64D adaptive latent -> SmolLM2-360M different-family FP16, recurrent latent rounds, Pythia-410M partner arm. Bits 16D 256b =0.356x JSON. Merged driver is fix2 (banked driver NaN/no-EOS bugs).
 
 ## Cross-check synthesis
-Overlap: learned vector protocol works on general-task state, null/shuffle collapse, ~0.06-0.14x JSON bits, partner generalization within population. Unique: Lane1B compositional exactness + turnover + withdrawal specialisation; Gemini holistic failure + cross-arch nil (protocol is population convention); Antigravity original-repo confounds. Conflict compositionality is the key open question — depends on task structure/training, not settled.
+Overlap: learned vector protocol works on general-task state, null/shuffle collapse, ~0.06-0.14x JSON bits, partner generalization within population. Unique: Lane1B compositional exactness + turnover + withdrawal specialisation; Gemini holistic failure + cross-arch nil (protocol is population convention); Antigravity original-repo confounds. Compositionality conflict SETTLED by Leg 1: it was the train/test split structure (interaction coverage), not lane/architecture/population/budget/bottleneck — see amendment below.
 
 ## General-use readiness (separate from game accuracy)
-YELLOW: learned protocol demonstrated for co-trained/population agents on synthetic general tasks at 98% held-out; NOT demonstrated: open-ended semantics, novel vocabulary/entities, real LLM agents (Colab blocked), stranger populations, multi-turn open negotiation. Grammar/text still win exactness-by-construction, non-co-trained interop, novel vocab.
+YELLOW: learned protocol demonstrated for co-trained/population agents on synthetic general tasks at 98% held-out under random-combo holdout (82-100% unseen exact; systematic pair holdout only 3-27% mean, Leg 1); real LLM latent exact 36.52% (187/512, Arm A; Leg-2 recipe regressed, seed-fragile). NOT demonstrated: open-ended semantics, novel vocabulary/entities, systematic pair generalization, stranger populations, multi-turn open negotiation. Grammar/text still win exactness-by-construction, non-co-trained interop, novel vocab.
 
 ## Merge status
-Merged tree assembled locally on top of baseline 7d483fa (v1 files retained):
-`neuralese_v2/` scaffolding+CLI, `learned_neuralese/` learned core+population,
-`tests/` both suites, `experiments/` lane results + Lane 2 summary + Lane 3
-falsification harness, `colab/` driver (**YELLOW on real T4, bars missed**),
-PREREG.md, this REPORT.md, README/AGENTS rewritten. Clean-copy verification and
-secrets/identity sweep results are recorded in the merge report accompanying
-this tree. Nothing pushed — push awaits separate approval.
+Merged tree assembled on top of baseline 7d483fa (v1 files retained) and
+pushed as 46791003 after the scale leg. Both-legs update on top of that:
+Leg-1 compositionality code/aggregates + COMPOSITIONALITY_REPORT.md,
+colab/driver_leg2.py + results-leg2.json + SCALE2_REPORT.md, PREREG
+amendments, BOTH_REPORT.md, README/REPORT/AGENTS/colab README numbers
+updated. Clean-copy tests, secrets/identity sweep and diff stat are
+recorded in BOTH_REPORT.md.
 
 ## Open questions / unproven
-- Compositionality conflict (key open question): Lane 1B unseen combos exact
-  100% (4000/4000) vs Lane 2 unseen combos 8.75% (105/1200) holistic. Task
-  entropy/architecture/training differ; not settled which factor decides.
-- Real LLM latent exchange: YELLOW, exact 6.84% — precise multi-field recovery through 360M receiver is bottleneck; bars missed.
+- Systematic pair generalization: NOT demonstrated (Leg 1 settled why:
+  interaction-coverage-bound). Open: training-time pressures
+  (bottleneck/noise schedules, interaction-coverage curricula, factorized
+  heads) that could force it; transfer to LLM latent protocols untested.
+- Real LLM latent exchange: YELLOW, Arm A exact 36.52% (187/512) is best;
+  Leg-2 longer recipe 11.52% (59/512), seed 2 diverged/reclaimed, S3>=50%
+  missed again. Next: exact Arm A recipe seed 2, and/or low-LR continue
+  Arm A adapter with channel-weighted loss (not run).
 - Open-ended semantics, novel vocabulary/entities, stranger populations,
   multi-turn open negotiation: not demonstrated.
 - Lane 1B is single-seed, synthetic clean state, no LLM in loop.
@@ -52,3 +56,33 @@ Valid 4-shot text baseline: 18/256=7.03% (360M), 162/256=63.28% (1.7B);
 latent>text only for the small pair. S1 PASS, S2/S3 MISS, S5 PASS.
 Single seed; Arm B seed-2 lost to session reclaim, no numbers claimed.
 Detail: colab/SCALE_REPORT.md. General-use readiness remains YELLOW.
+
+## Both-legs amendment — Leg 1 settled, Leg 2 NEGATIVE (2026-12-30)
+
+Leg 1 (compositionality): the Lane1B-vs-Gemini conflict was split
+structure. Lane1B random split: pair coverage 100%, unseen exact 99.96%
+(7197/7200) replication. Gemini structured pair-holdout: unseen exact
+10.32% (1238/12000), seen 100%. Swaps: B-task+L-setup 11.32%
+(1358/12000); A-task+G-setup 75.86% (9103/12000) with seen 77.0%
+(undertrained; formal C2 pattern missed, stated). Decisive split-only
+flips >70 pts both ways: B+G random split 81.88% (9826/12000); A+L
+structured pair holdout 26.58% (3190/12000, bimodal) vs random-75 control
+99.98% (11997/12000). Independent Gemini replication: structured 2.65%
+(191/7200) vs random 85.72% (6172/7200), patch hash-verified,
+byte-identical rerun. Capability: interaction-coverage-bound — random
+holdout 82-100% unseen exact, systematic pair holdout 3-27% mean.
+Detail: COMPOSITIONALITY_REPORT.md; code/aggregates in
+experiments/leg1-compositionality/ (91 raw per-run JSON not vendored).
+
+Leg 2 (scale Arm A further + seed 2): NEGATIVE. Prereg amended before
+training; S3>=50% carried and MISSED again. Seed 1 (4800 steps bs64,
+prefix weights shifted to 64D) best-checkpoint exact 59/512=11.52%
+(channel field 0.238, collapsed; final step 55/512=10.74%), controls
+null 0/256, shuffle 2/256, bandwidth monotonic (4D 0, 8D 0, 16D 4/256,
+32D 24/256, 64D 36/256), text baseline 18/256=7.03%. Seed 2 diverged
+(exact 0/256 at ckpt 600/1200) then session reclaimed; no seed-2 eval512
+claimed, seed variance not estimable, recipe seed-fragile. Arm A
+187/512=36.52% remains best; no scale improvement claimed. Next
+(recommended, not run): exact Arm A recipe seed 2 / low-LR continue
+Arm A adapter with channel-weighted loss. Detail: colab/SCALE2_REPORT.md.
+General-use readiness remains YELLOW.

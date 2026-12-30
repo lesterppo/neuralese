@@ -1,0 +1,96 @@
+[
+ {
+  "task": "lane1b 5x8x8x6x4 random60/40 seed0",
+  "sizes": [
+   5,
+   8,
+   8,
+   6,
+   4
+  ],
+  "total": 7680,
+  "train": 4608,
+  "unseen": 3072,
+  "entropy_bits": 12.907,
+  "combo_jaccard": 0.0,
+  "combo_overlap": 0,
+  "value_coverage": [
+   "5/5",
+   "8/8",
+   "8/8",
+   "6/6",
+   "4/4"
+  ],
+  "unseen_all_pairs_seen_frac": 1.0,
+  "pair_coverage": {
+   "0-1": "40/40",
+   "0-2": "40/40",
+   "0-3": "30/30",
+   "0-4": "20/20",
+   "1-2": "64/64",
+   "1-3": "48/48",
+   "1-4": "32/32",
+   "2-3": "48/48",
+   "2-4": "32/32",
+   "3-4": "24/24"
+  },
+  "unseen_all_triples_seen_frac": 1.0,
+  "unseen_min_hamming_to_train_mean": 1.0,
+  "unseen_min_hamming_dist": {
+   "1": 512
+  },
+  "train_pairwise_MI_bits": {
+   "0-1": 0.0014,
+   "0-2": 0.0016,
+   "0-3": 0.0009,
+   "0-4": 0.0005,
+   "1-2": 0.003,
+   "1-3": 0.0019,
+   "1-4": 0.0011,
+   "2-3": 0.0022,
+   "2-4": 0.0019,
+   "3-4": 0.0011
+  },
+  "episodes_main": 768000,
+  "episodes_per_train_combo": 166.66666666666666,
+  "episodes_population": 1536000
+ },
+ {
+  "task": "gemini 6x4x4 (a+b)%4==3",
+  "sizes": [
+   6,
+   4,
+   4
+  ],
+  "total": 96,
+  "train": 72,
+  "unseen": 24,
+  "entropy_bits": 6.585,
+  "combo_jaccard": 0.0,
+  "combo_overlap": 0,
+  "value_coverage": [
+   "6/6",
+   "4/4",
+   "4/4"
+  ],
+  "unseen_all_pairs_seen_frac": 0.0,
+  "pair_coverage": {
+   "0-1": "24/24",
+   "0-2": "24/24",
+   "1-2": "12/16"
+  },
+  "unseen_all_triples_seen_frac": 0.0,
+  "unseen_min_hamming_to_train_mean": 1.0,
+  "unseen_min_hamming_dist": {
+   "1": 24
+  },
+  "train_pairwise_MI_bits": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.415
+  },
+  "episodes_population": 115200,
+  "episodes_per_train_combo": 1600.0,
+  "episodes_per_pair": 9600.0
+ }
+]

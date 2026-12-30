@@ -17,21 +17,33 @@ Null/shuffle controls are science and stay.
 - `neuralese_v2/` grammar codec + CLI: scaffolding/fallback only, explicitly
   not neuralese proper. Game control 98.2% (1948/1984), null 25.8%;
   bits 0.141× JSON; tests 24/24 (learned suite 10/10).
-- Independent Lane 2 (Gemini) disagrees on compositionality: held-out
-  76.67% (920/1200), ≥80% bar missed at 8D, 16D 84.17% (505/600), unseen
-  combos 8.75% (105/1200) holistic vs Lane 1B exact 100%. **This conflict
-  is the key open question** — do not paper over it; see
-  `experiments/lane2-gemini/SUMMARY.md`.
+- Compositionality conflict **SETTLED (Leg 1, 2026-12-30)**: it was split
+  structure / interaction coverage. Lane 2 held-out 76.67% (920/1200),
+  ≥80% bar missed at 8D, unseen combos 8.75% (105/1200) under structured
+  pair holdout (replication 10.32%, 1238/12000); Lane 1B random holdout
+  replication 99.96% (7197/7200), pair coverage 100%. Split-only flips
+  >70 pts both ways (81.88% 9826/12000; 26.58% 3190/12000 bimodal);
+  swaps 11.32% (1358/12000) / 75.86% (9103/12000, undertrained, C2 formal
+  pattern missed); Gemini replication structured 2.65% (191/7200) vs
+  random 85.72% (6172/7200). Claim only: interaction-coverage-bound
+  (random 82–100%, systematic pair 3–27% mean). See
+  `COMPOSITIONALITY_REPORT.md`, `experiments/leg1-compositionality/`.
 - Lane 3 adversarial audit: v1 general-use readiness NOT READY; game
   near-vacuous (overcapacity 41–83×, hash-NN 57.3%@8D/98.1%@64D vs 25%
   chance, train/test Jaccard 0.958, stranger decoder 0.000). See
   `experiments/lane3-antigravity/SUMMARY.md` and
   `experiments/falsification_harness.py` before citing any v1 number.
-- `colab/` LLM latent: **YELLOW, scaled** — Arm A longer training exact
-  187/512=36.52% (EOS-corrected; baseline corrected 42/512=8.20%), null
-  0/256, shuffle 5/256; Arm B 1.7B receiver 39/512=7.62% missed its bar;
-  text 18/256=7.03% (360M) vs 162/256=63.28% (1.7B) — latent>text only
-  for the small pair. See `colab/SCALE_REPORT.md`. Eval must truncate
+- `colab/` LLM latent: **YELLOW — Arm A remains best, Leg 2 NEGATIVE**.
+  Arm A exact 187/512=36.52% (EOS-corrected; baseline corrected
+  42/512=8.20%), null 0/256, shuffle 5/256; Arm B 1.7B 39/512=7.62%;
+  text 18/256=7.03% (360M) vs 162/256=63.28% (1.7B). Leg 2 (2× steps +
+  prefix shift, S3≥50% carried, missed again): seed 1 59/512=11.52%
+  (channel 0.238 collapsed), null 0/256, shuffle 2/256, bandwidth
+  monotonic, text 18/256; seed 2 diverged 0/256 then reclaimed, no
+  eval512, variance not estimable, recipe seed-fragile. Do not claim
+  scale improvement. Next: exact Arm A recipe seed 2 / low-LR continue
+  Arm A adapter channel-weighted. See `colab/SCALE_REPORT.md`,
+  `colab/SCALE2_REPORT.md`, `BOTH_REPORT.md`. Eval must truncate
   generation at first EOS or exact-match is corrupted.
 - General-use readiness overall: YELLOW. Not demonstrated: open-ended
   semantics, novel vocabulary, stranger populations,
@@ -58,6 +70,7 @@ python3 -m unittest discover -s tests        # both suites
 python3 -m neuralese_v2 demo                 # scaffolding CLI
 python3 experiments/learned_run_experiment.py  # Lane 1B full rerun
 python3 experiments/falsification_harness.py   # Lane 3 confound harness
+python3 experiments/leg1-compositionality/audit.py  # Leg-1 split audit
 ```
 v1 entry points (`referential_game.py`, `hermes_plugin.py`, `xarch.py`,
 `maze_*.py`) are historical diagnostics needing torch; audit caveats above

@@ -1,0 +1,1615 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.11.0+cu130"
+  },
+  "load": {
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "seeds": [
+    31337,
+    999
+   ],
+   "load_s": 7.6,
+   "val": {
+    "n": 256,
+    "seed": 12345,
+    "every_steps": 200
+   },
+   "test": {
+    "n": 512,
+    "seed": 99
+   }
+  },
+  "retrain_s31337_ckpt200_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.2344,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "toolresult normal user alpha"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "toolresult normal user alpha"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "toolresult normal user alpha"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "toolresult normal user alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "toolresult normal user alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "toolresult normal user alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt400_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.5742,
+    0.043,
+    0.082,
+    0.0742,
+    0.2461
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff design final user gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "toolresult cancelled none model delta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "toolresult conflict high model delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff design final user gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff design final user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation plan critical model alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt600_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.9648,
+    0.0742,
+    0.0742,
+    0.1211,
+    0.3711
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff research blocked user delta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair auth skip once delta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth retry once delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff research start tool gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff research blocked user delta"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation plan batch repo gamma"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt800_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.9219,
+    0.0898,
+    0.1133,
+    0.25,
+    0.4336
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff escalate middle user beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair underflow patch never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair rollback rollback delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff escalate blocked service gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff deploy final user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation deploy batch repo beta"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt1000_val256": {
+   "n": 256,
+   "exact_n": 1,
+   "exact": 0.0039,
+   "field_acc": [
+    0.8086,
+    0.1133,
+    0.125,
+    0.1836,
+    0.5273
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0143,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff merge early system beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair duplicate rollback manual beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "delegation rollback rollback auto beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff test early tool gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff deploy early model gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "toolresult conflict unknown repo beta"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt1200_val256": {
+   "n": 256,
+   "exact_n": 1,
+   "exact": 0.0039,
+   "field_acc": [
+    0.9531,
+    0.1445,
+    0.2109,
+    0.332,
+    0.4219
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0143,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test early agent beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair stale escalate never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair timeout rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff test early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff test early system alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation test low repo beta"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt1400_val256": {
+   "n": 256,
+   "exact_n": 5,
+   "exact": 0.0195,
+   "field_acc": [
+    0.832,
+    0.168,
+    0.2539,
+    0.3594,
+    0.4727
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0429,
+    "toolresult": 0.0167,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0156
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "teamevent plan start team agent delta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair stale escalate never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff test early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff test early model alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation review low repo alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt1600_val256": {
+   "n": 256,
+   "exact_n": 1,
+   "exact": 0.0039,
+   "field_acc": [
+    0.9258,
+    0.1914,
+    0.3359,
+    0.3633,
+    0.4453
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0156
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test start agent beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair quota escalate manual beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair stale rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff merge early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff test ready agent alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation review low model alpha alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt1800_val256": {
+   "n": 256,
+   "exact_n": 2,
+   "exact": 0.0078,
+   "field_acc": [
+    0.9258,
+    0.1602,
+    0.3125,
+    0.457,
+    0.4609
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0143,
+    "toolresult": 0.0,
+    "planhandoff": 0.0161,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test start agent beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair conflict escalate now beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair rollback rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff merge ready system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff test ready agent alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation audit background model alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt2000_val256": {
+   "n": 256,
+   "exact_n": 3,
+   "exact": 0.0117,
+   "field_acc": [
+    0.9609,
+    0.1953,
+    0.3633,
+    0.4609,
+    0.4609
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0161,
+    "errorrepair": 0.0312
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test start agent delta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair stale escalate never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff merge early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff merge ready agent alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation review background repo alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt2200_val256": {
+   "n": 256,
+   "exact_n": 3,
+   "exact": 0.0117,
+   "field_acc": [
+    0.9883,
+    0.1992,
+    0.3867,
+    0.4492,
+    0.4961
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0484,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test early agent beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair stale escalate manual beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback now beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff merge early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff merge ready agent alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation review low repo alpha"
+    }
+   ]
+  },
+  "retrain_s31337_ckpt2400_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.9414,
+    0.1797,
+    0.3281,
+    0.3906,
+    0.4375
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff test early agent beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair stale escalate never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback never beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff merge early system alpha"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff test ready agent alpha"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation plan normal repo alpha"
+    }
+   ]
+  },
+  "retrain_s31337_train": {
+   "seed": 31337,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "loss_first10_mean": 10.9047,
+   "mean_loss_last50": 0.1984,
+   "losses_every250": [
+    11.0066,
+    7.6271,
+    1.4813,
+    1.613,
+    1.2433,
+    0.4708,
+    0.2662,
+    0.9557,
+    0.0391,
+    0.2034
+   ],
+   "nonfinite": 0,
+   "seconds": 7468.8,
+   "best_val_step": 1400,
+   "best_val_n256": 5,
+   "val_curve": [
+    {
+     "step": 200,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.2344,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "step": 400,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.5742,
+      0.043,
+      0.082,
+      0.0742,
+      0.2461
+     ]
+    },
+    {
+     "step": 600,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.9648,
+      0.0742,
+      0.0742,
+      0.1211,
+      0.3711
+     ]
+    },
+    {
+     "step": 800,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.9219,
+      0.0898,
+      0.1133,
+      0.25,
+      0.4336
+     ]
+    },
+    {
+     "step": 1000,
+     "val_exact_n256": 1,
+     "field_acc": [
+      0.8086,
+      0.1133,
+      0.125,
+      0.1836,
+      0.5273
+     ]
+    },
+    {
+     "step": 1200,
+     "val_exact_n256": 1,
+     "field_acc": [
+      0.9531,
+      0.1445,
+      0.2109,
+      0.332,
+      0.4219
+     ]
+    },
+    {
+     "step": 1400,
+     "val_exact_n256": 5,
+     "field_acc": [
+      0.832,
+      0.168,
+      0.2539,
+      0.3594,
+      0.4727
+     ]
+    },
+    {
+     "step": 1600,
+     "val_exact_n256": 1,
+     "field_acc": [
+      0.9258,
+      0.1914,
+      0.3359,
+      0.3633,
+      0.4453
+     ]
+    },
+    {
+     "step": 1800,
+     "val_exact_n256": 2,
+     "field_acc": [
+      0.9258,
+      0.1602,
+      0.3125,
+      0.457,
+      0.4609
+     ]
+    },
+    {
+     "step": 2000,
+     "val_exact_n256": 3,
+     "field_acc": [
+      0.9609,
+      0.1953,
+      0.3633,
+      0.4609,
+      0.4609
+     ]
+    },
+    {
+     "step": 2200,
+     "val_exact_n256": 3,
+     "field_acc": [
+      0.9883,
+      0.1992,
+      0.3867,
+      0.4492,
+      0.4961
+     ]
+    },
+    {
+     "step": 2400,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.9414,
+      0.1797,
+      0.3281,
+      0.3906,
+      0.4375
+     ]
+    }
+   ],
+   "orig_confirm_test_exact_n512": 5
+  },
+  "retrain_s31337_final_test512": {
+   "n": 512,
+   "exact_n": 5,
+   "exact": 0.0098,
+   "field_acc": [
+    0.9316,
+    0.2051,
+    0.3125,
+    0.3496,
+    0.4043
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0096,
+    "toolresult": 0.007,
+    "planhandoff": 0.0068,
+    "errorrepair": 0.0167
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult stale one queue delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation review critical infra beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult stale unknown model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff merge early service delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult stale queue beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair timeout wait now beta"
+    }
+   ]
+  },
+  "retrain_s31337_bestval_test512": {
+   "n": 512,
+   "exact_n": 1,
+   "exact": 0.002,
+   "field_acc": [
+    0.8086,
+    0.1348,
+    0.2305,
+    0.3281,
+    0.4648
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0096,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult stale one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation review low infra beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult stale few model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff implement early service delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult stale zero queue alpha"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair timeout wait thrice beta"
+    }
+   ],
+   "best_val_step": 1400,
+   "best_val_n256": 5
+  },
+  "retrain_s31337_bestval_saved": {
+   "file": "adapter_valavg_retrain_s31337_bestval.pt",
+   "bytes": 34856283,
+   "sha256": "cbcff126c93055ec0ea5e83e6342c3fd882534f002c65c8927f986ab067be58f"
+  },
+  "retrain_s31337_final_saved": {
+   "file": "adapter_valavg_retrain_s31337_final.pt",
+   "bytes": 34856247,
+   "sha256": "881d5a8cfcae6fecef92291ad4fa666816c55fd67275b91a00a52ea94568a9bd"
+  },
+  "retrain_s999_ckpt200_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.8281,
+    0.0781,
+    0.1055,
+    0.1484,
+    0.2891
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "errorrepair network critical repo beta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair logic retry twice beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair logic retry twice beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "plantoolplan summarize all beta"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "plantoolplan summarize wait repo beta"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation test high model delta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt400_val256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.8516,
+    0.1367,
+    0.2148,
+    0.1602,
+    0.5234
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff merge early user gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory escalate later gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback now beta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff review early user gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff deploy wait early user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation merge batch local beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt600_val256": {
+   "n": 256,
+   "exact_n": 3,
+   "exact": 0.0117,
+   "field_acc": [
+    0.7617,
+    0.293,
+    0.3047,
+    0.3047,
+    0.4336
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0286,
+    "toolresult": 0.0,
+    "planhandoff": 0.0161,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff merge early user gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair underflow roll abort gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once gamma"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff resume early system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup now user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "toolresult partial few web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt800_val256": {
+   "n": 256,
+   "exact_n": 19,
+   "exact": 0.0742,
+   "field_acc": [
+    0.8398,
+    0.4375,
+    0.4492,
+    0.4023,
+    0.4453
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0714,
+    "toolresult": 0.0167,
+    "planhandoff": 0.0645,
+    "errorrepair": 0.1406
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy start user delta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair logic rollback twice gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once gamma"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause waiting system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup wait user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "toolresult partial local web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt1000_val256": {
+   "n": 256,
+   "exact_n": 31,
+   "exact": 0.1211,
+   "field_acc": [
+    0.7305,
+    0.4609,
+    0.4648,
+    0.4805,
+    0.4492
+   ],
+   "per_kind_exact": {
+    "delegation": 0.2286,
+    "toolresult": 0.0167,
+    "planhandoff": 0.0161,
+    "errorrepair": 0.2031
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff commit now user delta"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair logic rollback later gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback twice delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause early user gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "errorrepair auth patch manual gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation parse low web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt1200_val256": {
+   "n": 256,
+   "exact_n": 53,
+   "exact": 0.207,
+   "field_acc": [
+    0.9102,
+    0.6562,
+    0.582,
+    0.582,
+    0.5547
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3143,
+    "toolresult": 0.1167,
+    "planhandoff": 0.0968,
+    "errorrepair": 0.2812
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy final agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback never beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once gamma"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause final system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready agent gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "toolresult partial few web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt1400_val256": {
+   "n": 256,
+   "exact_n": 56,
+   "exact": 0.2188,
+   "field_acc": [
+    0.9062,
+    0.6016,
+    0.6367,
+    0.6914,
+    0.5156
+   ],
+   "per_kind_exact": {
+    "delegation": 0.2429,
+    "toolresult": 0.1167,
+    "planhandoff": 0.1935,
+    "errorrepair": 0.3125
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy start agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair logic rollback thrice gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause starts system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation parse some web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt1600_val256": {
+   "n": 256,
+   "exact_n": 50,
+   "exact": 0.1953,
+   "field_acc": [
+    0.8633,
+    0.5742,
+    0.6211,
+    0.6523,
+    0.5117
+   ],
+   "per_kind_exact": {
+    "delegation": 0.2286,
+    "toolresult": 0.05,
+    "planhandoff": 0.2097,
+    "errorrepair": 0.2812
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy now agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback thrice beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback twice delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause early user gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "errorrepair quota escalate next agent gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation parse all web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt1800_val256": {
+   "n": 256,
+   "exact_n": 71,
+   "exact": 0.2773,
+   "field_acc": [
+    0.918,
+    0.6719,
+    0.7344,
+    0.6953,
+    0.5586
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3429,
+    "toolresult": 0.2333,
+    "planhandoff": 0.1613,
+    "errorrepair": 0.3594
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy final agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback thrice beta"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback twice delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause final user gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation parse few web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt2000_val256": {
+   "n": 256,
+   "exact_n": 73,
+   "exact": 0.2852,
+   "field_acc": [
+    0.9336,
+    0.7188,
+    0.7031,
+    0.7695,
+    0.582
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3286,
+    "toolresult": 0.2167,
+    "planhandoff": 0.3226,
+    "errorrepair": 0.2656
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy start agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback later gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback auto delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause early system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready agent gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation code few web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt2200_val256": {
+   "n": 256,
+   "exact_n": 69,
+   "exact": 0.2695,
+   "field_acc": [
+    0.9219,
+    0.6484,
+    0.6758,
+    0.7539,
+    0.5898
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3429,
+    "toolresult": 0.1667,
+    "planhandoff": 0.2097,
+    "errorrepair": 0.3438
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy final agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback thrice gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause early system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready user gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation code low web beta"
+    }
+   ]
+  },
+  "retrain_s999_ckpt2400_val256": {
+   "n": 256,
+   "exact_n": 67,
+   "exact": 0.2617,
+   "field_acc": [
+    0.918,
+    0.6641,
+    0.7266,
+    0.7227,
+    0.5352
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3714,
+    "toolresult": 0.1833,
+    "planhandoff": 0.2097,
+    "errorrepair": 0.2656
+   },
+   "samples": [
+    {
+     "want": "planhandoff research start agent delta",
+     "got": "planhandoff deploy start agent gamma"
+    },
+    {
+     "want": "errorrepair memory escalate thrice beta",
+     "got": "errorrepair memory rollback once gamma"
+    },
+    {
+     "want": "errorrepair auth rollback twice alpha",
+     "got": "errorrepair auth rollback once delta"
+    },
+    {
+     "want": "planhandoff resume final system gamma",
+     "got": "planhandoff pause final system gamma"
+    },
+    {
+     "want": "planhandoff cleanup ready agent gamma",
+     "got": "planhandoff cleanup ready agent gamma"
+    },
+    {
+     "want": "delegation code low web beta",
+     "got": "delegation code low web beta"
+    }
+   ]
+  },
+  "retrain_s999_train": {
+   "seed": 999,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "loss_first10_mean": 10.9646,
+   "mean_loss_last50": 0.1036,
+   "losses_every250": [
+    11.0889,
+    1.235,
+    0.5898,
+    1.0198,
+    0.0478,
+    0.0533,
+    0.1369,
+    0.0029,
+    0.0009,
+    0.0007
+   ],
+   "nonfinite": 0,
+   "seconds": 7507.2,
+   "best_val_step": 2000,
+   "best_val_n256": 73,
+   "val_curve": [
+    {
+     "step": 200,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.8281,
+      0.0781,
+      0.1055,
+      0.1484,
+      0.2891
+     ]
+    },
+    {
+     "step": 400,
+     "val_exact_n256": 0,
+     "field_acc": [
+      0.8516,
+      0.1367,
+      0.2148,
+      0.1602,
+      0.5234
+     ]
+    },
+    {
+     "step": 600,
+     "val_exact_n256": 3,
+     "field_acc": [
+      0.7617,
+      0.293,
+      0.3047,
+      0.3047,
+      0.4336
+     ]
+    },
+    {
+     "step": 800,
+     "val_exact_n256": 19,
+     "field_acc": [
+      0.8398,
+      0.4375,
+      0.4492,
+      0.4023,
+      0.4453
+     ]
+    },
+    {
+     "step": 1000,
+     "val_exact_n256": 31,
+     "field_acc": [
+      0.7305,
+      0.4609,
+      0.4648,
+      0.4805,
+      0.4492
+     ]
+    },
+    {
+     "step": 1200,
+     "val_exact_n256": 53,
+     "field_acc": [
+      0.9102,
+      0.6562,
+      0.582,
+      0.582,
+      0.5547
+     ]
+    },
+    {
+     "step": 1400,
+     "val_exact_n256": 56,
+     "field_acc": [
+      0.9062,
+      0.6016,
+      0.6367,
+      0.6914,
+      0.5156
+     ]
+    },
+    {
+     "step": 1600,
+     "val_exact_n256": 50,
+     "field_acc": [
+      0.8633,
+      0.5742,
+      0.6211,
+      0.6523,
+      0.5117
+     ]
+    },
+    {
+     "step": 1800,
+     "val_exact_n256": 71,
+     "field_acc": [
+      0.918,
+      0.6719,
+      0.7344,
+      0.6953,
+      0.5586
+     ]
+    },
+    {
+     "step": 2000,
+     "val_exact_n256": 73,
+     "field_acc": [
+      0.9336,
+      0.7188,
+      0.7031,
+      0.7695,
+      0.582
+     ]
+    },
+    {
+     "step": 2200,
+     "val_exact_n256": 69,
+     "field_acc": [
+      0.9219,
+      0.6484,
+      0.6758,
+      0.7539,
+      0.5898
+     ]
+    },
+    {
+     "step": 2400,
+     "val_exact_n256": 67,
+     "field_acc": [
+      0.918,
+      0.6641,
+      0.7266,
+      0.7227,
+      0.5352
+     ]
+    }
+   ],
+   "orig_confirm_test_exact_n512": 120
+  },
+  "retrain_s999_final_test512": {
+   "n": 512,
+   "exact_n": 120,
+   "exact": 0.2344,
+   "field_acc": [
+    0.8809,
+    0.582,
+    0.7324,
+    0.6797,
+    0.5039
+   ],
+   "per_kind_exact": {
+    "delegation": 0.4231,
+    "toolresult": 0.1127,
+    "planhandoff": 0.1575,
+    "errorrepair": 0.3083
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error zero cache gamma"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero file gamma"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff pause middle user gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later gamma"
+    }
+   ]
+  },
+  "retrain_s999_bestval_test512": {
+   "n": 512,
+   "exact_n": 140,
+   "exact": 0.2734,
+   "field_acc": [
+    0.9121,
+    0.6699,
+    0.6934,
+    0.6914,
+    0.5605
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3942,
+    "toolresult": 0.1761,
+    "planhandoff": 0.2397,
+    "errorrepair": 0.325
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult empty one cache gamma"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff pause middle data gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later gamma"
+    }
+   ],
+   "best_val_step": 2000,
+   "best_val_n256": 73
+  },
+  "retrain_s999_bestval_saved": {
+   "file": "adapter_valavg_retrain_s999_bestval.pt",
+   "bytes": 34856247,
+   "sha256": "8d46af1be8d8432923f42440ec6fcd1c0fb428e18c5a0930a228b831750f9138"
+  },
+  "retrain_s999_final_saved": {
+   "file": "adapter_valavg_retrain_s999_final.pt",
+   "bytes": 34856211,
+   "sha256": "5f83a65e5dc0b2db819c855a9f825e9376b86adf2a40fe38ee184592e1673db8"
+  },
+  "final": {
+   "vram_peak_gib": 13.8
+  }
+ },
+ "started": 1798728546.4192815,
+ "lane": "valavg",
+ "elapsed_s": 15228.7
+}

@@ -112,3 +112,16 @@ FP32+no_tanh: divergence cured (0/5 diverged, NaN-grad mechanism
 diagnosed), V1/V2 missed (1/5 >=25%, median 23.44%), best seed123
 262/512=51.17%, controls pass, median weighted continue 148/512=28.91%
 S3 miss. See SEEDROBUST_REPORT.md.
+
+## Validation selection + adapter averaging (2026-12-31)
+Leg A: per-seed val256 137/67/63/41/0 (seeds 123/999/20261230/777/
+31337), top3-by-val [123,999,20261230], A0 re-eval 120/512 identical
+to confirm. Averaging arms A1-A4 all 0/512 test (total collapse,
+W1 MISS); logit ensembles A5 all5 445/512=86.91%, A6 top3
+432/512=84.38% (W2/W5 PASS); controls null/shuffle 0/256 on collapsed
+best-by-val arm (W6 numeric pass, uninformative; no ensemble controls
+run). Leg B retrain 31337/999/777 with val256/200 steps: finals
+replicate confirm exactly (5/120/82 per512), best-val test
+1/140/105 per512 — W3 MISS (median 105<128; 2/3 clause passes),
+W4 MISS (31337 best-val 1/512). Quota 19:16:14 -> 26:09:15 of 30h.
+General-use YELLOW. See VALAVG_REPORT.md.

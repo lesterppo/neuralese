@@ -173,3 +173,43 @@ kernel A seeds 20261230/777/123, kernel B seeds 999/31337, each 2400 steps
 bs64 eval512, adapters banked; then controls+weighted-continue kernel from
 median/best adapters. FP32 OOM fixes from probe4 v2 carried (gradient
 checkpointing, logits_to_keep, expandable_segments; math identical).
+## Amendment 2026-12-31 validation selection + adapter averaging (BEFORE any valavg run)
+Peter chose validation selection + adapter averaging. Facts: fp32_no_tanh
+confirm 5 seeds exact/512 seed99: 20261230 126 (24.61%), 777 82 (16.02%),
+123 262 (51.17%), 999 120 (23.44%, median), 31337 5 (0.98%); V1/V2 missed,
+zero diverged. All 5 final adapters banked locally (sha256 verified vs
+SEEDROBUST_REPORT for best/median; all five hashed in VALAVG_REPORT).
+No periodic checkpoints exist from confirm.
+QUOTA/BUDGET PLAN (hard): Kaggle GPU quota read before run
+19:16:14 used / 30h (~10.7h left). Plan: Leg A eval-only averaging kernel
+est <=0.7h; Leg B retrain 3 seeds (31337 worst, 999 median, 777) FP32
+2400 steps bs64 with val checkpointing est ~2.2h/seed = ~6.6h; total est
+<=7.3h, reserve >=3h. This exceeds ~6h soft cap, stated here in advance per
+instruction. If Leg A or first Leg B kernel shows runtime >> estimate,
+drop seed 777 retrain (label reduced) rather than breach reserve.
+Validation set: held() messages, seed 12345, n=256 (same val definition as
+Scale3/seedrobust continue; distinct from test seed99 n=512). ALL selection
+(top-k, checkpoint, arm choice) on validation only; test512 once per arm.
+LEG A arms (single-adapter unless labelled ensemble): A0 median seed999
+control (val+test re-eval), A1 uniform weight average all5, A2 uniform
+weight average top3 by val exact, A3 trimmed average all5 (per-coordinate
+trim min/max across 5), A4 sign-aware (TIES-style: keep params where >=3/5
+agree in sign with mean, else mean) — A3/A4 run regardless, not only on
+collapse, to avoid conditional-arm bias; A5 logit ensemble all5 (mean
+log-prob next token, 5 adapters, NOT a single adapter, labelled);
+A6 logit ensemble top3-by-val. Per-seed val256 for all 5 first.
+Controls null/shuffle n=256 on best single-adapter arm by val.
+LEG B: retrain fp32_no_tanh exact confirm recipe seeds 31337, 999, 777,
+2400 steps bs64, val256 eval every 200 steps, save best-val adapter +
+final adapter per seed; test512 once each for best-val and final.
+Replication check: retrained final exact vs original confirm exact reported
+(GPU nondeterminism may shift trajectory; selection claim rests on
+within-run best-val vs final, not cross-run).
+Bars (missed=missed): W1 best single-adapter averaging arm (A1-A4, chosen
+by val) test exact >=30% (154/512). W2 ensemble A5 or A6 test exact >=30%
+and > median control test. W3 validation selection: median of 3 seeds'
+best-val test exact >=25% (128/512) AND >=2/3 seeds best-val test >=
+their final test. W4 rescue: seed31337 best-val test exact >=10% (52/512)
+vs original 0.98%. W5 best overall test exact vs 51.17% (262/512) reported,
+maintained if >=262. W6 controls null/shuffle <=2% n=256 best arm.
+Quota before/after reported. Push after verified merge only.

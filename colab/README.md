@@ -83,3 +83,10 @@ Scale3 Kaggle update 2026-12-31: seed-2 DIVERGED exact 0/512 (U1 miss, recipe se
 FP32+no_tanh kernels/results vendored (kernel_seedrobust_*.py,
 results-seedrobust-*.json): divergence cured, best 51.17%, median
 23.44%, V1/V2 missed. See SEEDROBUST_REPORT.md.
+
+## Validation selection + adapter averaging (2026-12-31)
+Kernels/results vendored (kernel_valavg_a/b1/b2.py,
+results-valavg-a/b1/b2.json): averaging A1-A4 0/512 collapse (W1
+miss), logit ensembles 445/512=86.91% all5 / 432/512 top3 (W2/W5
+pass), val selection best-val 1/140/105 vs final 5/120/82 per512
+(W3/W4 miss). See VALAVG_REPORT.md.

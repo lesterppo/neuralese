@@ -91,3 +91,12 @@ models, steps skipped); FP32+no_tanh cures divergence (0/5), best exact
 262/512=51.17% seed123, median 23.44%, V1/V2 missed — exact variance
 binding, FP32 ~3.4x slower. See SEEDROBUST_REPORT.md. Do not train this
 adapter FP16 and expect seed robustness.
+
+## Valavg result (2026-12-31)
+Do NOT weight-average independently-initialised adapters: uniform/
+trimmed/sign-aware all collapse to 0/512. Logit ensemble of 5 confirm
+adapters = 445/512=86.91% (top3 432/512) — complementary seed errors,
+but 5x inference, ensemble controls not yet run. Val checkpoint
+selection gains +20/+23 items on viable seeds, does not rescue bad
+seed (W3/W4 missed); retrained finals replicate confirm exactly.
+See VALAVG_REPORT.md.

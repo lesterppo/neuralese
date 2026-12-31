@@ -123,3 +123,14 @@ optimizer steps skipped; loss-scale/grad-zeroing do not cure). Confirm
 51.17% (first S3>=50% crossing, single-seed), V1/V2 robustness bars
 MISSED, zero diverged, controls pass, median continue 28.91% (S3 miss).
 Exact variance remains binding. See SEEDROBUST_REPORT.md.
+
+## Validation selection + adapter averaging result (2026-12-31)
+Weight averaging the 5 confirm adapters collapses to 0/512 under
+uniform/trimmed/sign-aware rules (W1 MISS); logit ensemble of the same
+adapters reaches 445/512=86.91% all5, 432/512=84.38% top3-by-val
+(W2/W5 PASS, ensembles labelled, 5x/3x inference forwards).
+Validation checkpoint selection on retrained seeds 31337/999/777:
+best-val test 1/140/105 per512 vs final 5/120/82 (finals replicate
+confirm exactly); W3 median>=128 MISS (105), W4 rescue MISS, W6
+controls 0/256 on collapsed arm (caveat in report). Best single
+adapter remains seed123 262/512=51.17%. See VALAVG_REPORT.md.

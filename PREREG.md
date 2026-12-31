@@ -101,3 +101,75 @@ LEG A seed-2: EXACT Arm A recipe — Qwen3-0.6B frozen -> 64D tanh z -> 16 soft 
 LEG B continue: low-LR continue from banked Arm A adapter (results-scale2/adapter_armA.pt sha256 e78b6a60f1c0ac3a624277f2fa07c38e43db545ec25dd9d2f0d025e4354eb7cd; if hash/load fails, regenerate Arm A seed1 recipe and state it), field-token-weighted loss (channel highest, action second), checkpoint selection on validation split distinct from test512 (val seed fixed in driver), final test512 once for selected + final checkpoint.
 Bars (missed=missed): U1 seed2 exact >=25% n=512 and |seed1-seed2| delta + per-field reported (variance n=2). U2 continue selected exact >36.52% n=512, paired field movement vs Arm A reported. S3 CARRIED: best exact >=50% n=512. U3 continue channel field >=.90 and action field >.615 n=512. U4 controls null/shuffle each <=2% n=256 at seed2 and continue-selected; bandwidth 4/8/16/32/64D reported. U5 text baseline carried 18/256 (rerun optional same format).
 Infra: Colab T4 FP16, isolated registry, provisioning cap ~60min one fallback, incremental banking, teardown, restore primary account (identifier scrubbed in vendored copy). Kaggle not authorized. Push update after verified merge; if blocked, honest labelled update only.
+
+## Amendment 2026-12-31 seed-robust training fix (BEFORE any seedrobust training)
+Peter chose seed-robust fix. Facts: Arm A seed20261230 exact 187/512=36.52%,
+loss 10.85->1.76 by step250; seed777 exact 0/512, loss flat ~10.5-10.9;
+Scale2 seed2 diverged; weighted continue from good adapter 224/512=43.75%.
+Variance is binding constraint. Task/eval/splits/templates identical,
+corrected-EOS eval only, Qwen3-0.6B -> 64D tanh z -> 16 soft -> SmolLM2-360M
+FP16 T4 (Kaggle; quota checked before push).
+PROBE (300 steps bs64, LR schedule = first 300 steps of 2400-step recipe,
+seed777 unless stated, one factor at a time vs baseline lr8e-4/warmup100/
+clip1.0/prefix[1,1,2,3,9]/tanh): baseline, baseline-seed20261230 ref,
+lr2e-4, lr2e-3, warmup400, clip0.25, clip5, queries-init0.1, init-small
+(queries0.005 + linear weights x0.5), no-tanh, prefix-uniform,
+trans-lr-x0.3 (queries/proj full), soft-scale-x0.5, soft-scale-x2.
+Diagnostics: loss every 10 steps, grad norm, z std/saturation, soft norm,
+log_scale, per-module grad norms early. ESCAPE = mean loss steps250-300 <3.0.
+Round 2 (same kernel, rule fixed here): up to 3 escaping variants with lowest
+probe mean loss rerun 300 steps on seeds 123, 999, 20261230. Winner = most
+escapes across seeds {777,123,999,20261230}, tie-break lowest mean loss.
+If NO variant escapes seed777, winner = lowest-loss variant and confirm still
+runs (fix claimed only if confirm bars pass). Attribution: one-factor probes
+identify candidate mechanism; interactions not excluded.
+CONFIRM: winner recipe full 2400 steps bs64, seeds [20261230,777,123,999,31337],
+eval512 seed99 each, adapters banked per seed.
+Bars (missed=missed): V1 >=4/5 seeds exact>=25% (128/512). V2 median exact>=30%
+and zero diverged seeds (exact 0/512 or final loss>5). V3 best confirm exact
+reported vs 43.75% continue best (exceeding not required). V4 controls on
+median-seed and best-seed adapters: null and shuffle each <=2% n=256;
+bandwidth curve median adapter. V5 weighted continue (Scale3 Leg B recipe)
+from median-seed adapter: S3>=50% exact n=512 tested, reported as measured.
+Quota state before/after reported. Push after verified merge only.
+
+### Seedrobust probe round 1 result + round 3 amendment (before round-3 training)
+Round1/2 (Kaggle probe v1, 20 probes): winner no_tanh escapes 2/4 seeds,
+prefix_uniform 2/4, complementary; all other single factors 0/1 on seed777.
+Diagnostics: stuck seeds have NaN adapter grads at every sampled step ->
+clip_grad_norm NaN -> optimizer step skipped (finite-check) -> weights barely
+move, loss flat ~10.8. Escaping seeds show huge early grads (queries norm
+~396) then finite. Mechanism hypothesis: FP16 backward overflow through
+frozen sender/receiver producing NaN grads seed-dependently.
+ROUND 3 candidates (300 steps, escape same definition): combo
+no_tanh+prefix_uniform; loss_scale0.01 (loss x0.01 before backward, Adam
+scale-invariant in exact arithmetic); loss_scale0.001; grad_nan_zero
+(nan_to_num_ on grads before clip); loss_scale0.01+combo;
+grad_nan_zero+combo. Seeds 777+999 first (both stuck under every round1/2
+variant); candidates escaping BOTH then also seeds 123, 20261230, 31337.
+Winner = most escapes/5, tie lowest mean tail loss. Confirm bars V1-V5
+unchanged, winner recipe from round3 if it beats round1 winner escape count,
+else round1 winner. Attribution limits stated in report.
+
+### Seedrobust round3 result + round4 amendment (before round-4 training)
+Round3: 0/12 escapes. Loss downscale x0.01/x0.001 and grad nan_to_num do
+NOT cure NaN grads (post-zeroing grad norms exactly 0.0: essentially all
+grad elements NaN at sampled steps); combo stuck where components escaped.
+Revised mechanism: NaN likely generated in FP16 forward/backward through
+frozen models (activation overflow -> inf/NaN logits masked by nan_to_num
+in loss, finite loss, NaN grad), not gradient magnitude.
+ROUND4 candidates (300 steps, escape same): soft_scale0.1 and soft_scale0.03
+(FP16, seeds 777+999); fp32_baseline (sender+receiver cast FP32, soft FP32,
+seeds 777+999, if both escape also 123/20261230/31337); fp32_no_tanh only
+if fp32_baseline fails a stage-1 seed (seeds 777+999, then same extension).
+Winner = most escapes (max 5), tie lowest mean tail. Confirm V1-V5 unchanged
+with round4 winner if escapes>=4/5 or beats no_tanh 2/4; else confirm
+no_tanh as preregistered and report fix NOT found. FP32 confirm runtime/VRAM
+reported; recipe change (model dtype) disclosed as the fix if it wins.
+Round4 result: fp32_no_tanh escapes 4/5 (31337 tail4.05 fail), fp32 grads
+all finite, FP16 soft-scale grads still NaN. Winner fp32_no_tanh per rule.
+Confirm execution split for Kaggle runtime ceiling (bars/recipe unchanged):
+kernel A seeds 20261230/777/123, kernel B seeds 999/31337, each 2400 steps
+bs64 eval512, adapters banked; then controls+weighted-continue kernel from
+median/best adapters. FP32 OOM fixes from probe4 v2 carried (gradient
+checkpointing, logits_to_keep, expandable_segments; math identical).

@@ -1,0 +1,304 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.11.0+cu130"
+  },
+  "load": {
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "winner": "fp32_no_tanh",
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "seeds": [
+    20261230,
+    777,
+    123
+   ],
+   "load_s": 7.4
+  },
+  "confirm_s20261230_train": {
+   "seed": 20261230,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "weighted": false,
+   "loss_first10_mean": 10.8868,
+   "mean_loss_last50": 0.089,
+   "losses_every250": [
+    10.8861,
+    0.9363,
+    0.2297,
+    0.9931,
+    0.034,
+    0.7927,
+    0.0018,
+    0.0023,
+    0.001,
+    0.0016
+   ],
+   "nonfinite": 0,
+   "seconds": 7040.4,
+   "stop": "cap",
+   "best_val_step": null,
+   "best_val_n256": null
+  },
+  "confirm_s20261230_eval512": {
+   "exact_n": 126,
+   "exact": 0.2461,
+   "field_acc": [
+    0.9863,
+    0.6777,
+    0.8691,
+    0.8242,
+    0.5098
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3654,
+    "toolresult": 0.1408,
+    "planhandoff": 0.274,
+    "errorrepair": 0.2333
+   },
+   "mean_loss_last50": 0.089,
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult empty one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero model alpha"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff cleanup middle data gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later delta"
+    }
+   ]
+  },
+  "confirm_s777_train": {
+   "seed": 777,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "weighted": false,
+   "loss_first10_mean": 10.9314,
+   "mean_loss_last50": 0.1416,
+   "losses_every250": [
+    11.1561,
+    0.9861,
+    0.5494,
+    0.2207,
+    0.0489,
+    0.8222,
+    0.2539,
+    0.0015,
+    0.5282,
+    0.0009
+   ],
+   "nonfinite": 0,
+   "seconds": 7038.8,
+   "stop": "cap",
+   "best_val_step": null,
+   "best_val_n256": null
+  },
+  "confirm_s777_eval512": {
+   "exact_n": 82,
+   "exact": 0.1602,
+   "field_acc": [
+    0.8457,
+    0.5977,
+    0.5566,
+    0.4883,
+    0.9297
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3365,
+    "toolresult": 0.1479,
+    "planhandoff": 0.0274,
+    "errorrepair": 0.1833
+   },
+   "mean_loss_last50": 0.1416,
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult auth_failed unknown queue delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult not_found zero file beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume blocked file delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult not_found all queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair underflow wait once alpha"
+    }
+   ]
+  },
+  "confirm_s123_train": {
+   "seed": 123,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "weighted": false,
+   "loss_first10_mean": 10.876,
+   "mean_loss_last50": 0.0964,
+   "losses_every250": [
+    10.9075,
+    1.324,
+    0.4208,
+    0.1951,
+    0.0373,
+    0.0214,
+    0.0511,
+    0.0017,
+    0.7654,
+    0.0006
+   ],
+   "nonfinite": 0,
+   "seconds": 7036.0,
+   "stop": "cap",
+   "best_val_step": null,
+   "best_val_n256": null
+  },
+  "confirm_s123_eval512": {
+   "exact_n": 262,
+   "exact": 0.5117,
+   "field_acc": [
+    0.998,
+    0.7305,
+    0.8145,
+    0.8535,
+    0.9707
+   ],
+   "per_kind_exact": {
+    "delegation": 0.3462,
+    "toolresult": 0.4225,
+    "planhandoff": 0.5548,
+    "errorrepair": 0.7083
+   },
+   "mean_loss_last50": 0.0964,
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult conflict one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult conflict zero model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later alpha"
+    }
+   ]
+  },
+  "final": {
+   "vram_peak_gib": 13.8
+  }
+ },
+ "started": 1798684587.9878597,
+ "lane": "scale3",
+ "config": {
+  "legA": {
+   "seed": 777,
+   "steps": 2400,
+   "bs": 64,
+   "lr": 0.0008,
+   "warmup": 100,
+   "floor_frac": 0.1,
+   "prefix_weights": [
+    1,
+    1,
+    2,
+    3,
+    9
+   ]
+  },
+  "legB": {
+   "seed": 20261231,
+   "steps_cap": 1200,
+   "bs": 64,
+   "lr_peak": 0.00015,
+   "warmup": 50,
+   "floor_frac": 0.1,
+   "prefix_weights": [
+    1,
+    1,
+    2,
+    3,
+    9
+   ],
+   "field_token_weights": {
+    "kind": 1.0,
+    "action": 3.0,
+    "level": 1.0,
+    "scope": 1.5,
+    "channel": 4.0,
+    "eos": 1.0
+   },
+   "val_n": 256,
+   "val_seed": 12345,
+   "ckpt_every": 200,
+   "plateau_ckpts": 3
+  },
+  "test_n": 512,
+  "test_seed": 99,
+  "armA_baseline": {
+   "exact_n": 187,
+   "n": 512,
+   "exact": 0.3652,
+   "field_acc": [
+    0.998,
+    0.615,
+    0.916,
+    0.785,
+    0.838
+   ]
+  }
+ },
+ "elapsed_s": 21308.1
+}

@@ -1,0 +1,231 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.11.0+cu130"
+  },
+  "load": {
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "winner": "fp32_no_tanh",
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "seeds": [
+    999,
+    31337
+   ],
+   "load_s": 7.3
+  },
+  "confirm_s999_train": {
+   "seed": 999,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "weighted": false,
+   "loss_first10_mean": 10.9646,
+   "mean_loss_last50": 0.1036,
+   "losses_every250": [
+    11.0889,
+    1.235,
+    0.5898,
+    1.0198,
+    0.0478,
+    0.0533,
+    0.1369,
+    0.0029,
+    0.0009,
+    0.0007
+   ],
+   "nonfinite": 0,
+   "seconds": 6916.4,
+   "stop": "cap",
+   "best_val_step": null,
+   "best_val_n256": null
+  },
+  "confirm_s999_eval512": {
+   "exact_n": 120,
+   "exact": 0.2344,
+   "field_acc": [
+    0.8809,
+    0.582,
+    0.7324,
+    0.6797,
+    0.5039
+   ],
+   "per_kind_exact": {
+    "delegation": 0.4231,
+    "toolresult": 0.1127,
+    "planhandoff": 0.1575,
+    "errorrepair": 0.3083
+   },
+   "mean_loss_last50": 0.1036,
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error zero cache gamma"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero file gamma"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff pause middle user gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later gamma"
+    }
+   ]
+  },
+  "confirm_s31337_train": {
+   "seed": 31337,
+   "steps_done": 2400,
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "weighted": false,
+   "loss_first10_mean": 10.9047,
+   "mean_loss_last50": 0.1984,
+   "losses_every250": [
+    11.0066,
+    7.6271,
+    1.4813,
+    1.613,
+    1.2433,
+    0.4708,
+    0.2662,
+    0.9557,
+    0.0391,
+    0.2034
+   ],
+   "nonfinite": 0,
+   "seconds": 6917.0,
+   "stop": "cap",
+   "best_val_step": null,
+   "best_val_n256": null
+  },
+  "confirm_s31337_eval512": {
+   "exact_n": 5,
+   "exact": 0.0098,
+   "field_acc": [
+    0.9316,
+    0.2051,
+    0.3125,
+    0.3496,
+    0.4043
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0096,
+    "toolresult": 0.007,
+    "planhandoff": 0.0068,
+    "errorrepair": 0.0167
+   },
+   "mean_loss_last50": 0.1984,
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult stale one queue delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation review critical infra beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult stale unknown model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff merge early service delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult stale queue beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair timeout wait now beta"
+    }
+   ]
+  },
+  "final": {
+   "vram_peak_gib": 13.8
+  }
+ },
+ "started": 1798706293.3396,
+ "lane": "scale3",
+ "config": {
+  "legA": {
+   "seed": 777,
+   "steps": 2400,
+   "bs": 64,
+   "lr": 0.0008,
+   "warmup": 100,
+   "floor_frac": 0.1,
+   "prefix_weights": [
+    1,
+    1,
+    2,
+    3,
+    9
+   ]
+  },
+  "legB": {
+   "seed": 20261231,
+   "steps_cap": 1200,
+   "bs": 64,
+   "lr_peak": 0.00015,
+   "warmup": 50,
+   "floor_frac": 0.1,
+   "prefix_weights": [
+    1,
+    1,
+    2,
+    3,
+    9
+   ],
+   "field_token_weights": {
+    "kind": 1.0,
+    "action": 3.0,
+    "level": 1.0,
+    "scope": 1.5,
+    "channel": 4.0,
+    "eos": 1.0
+   },
+   "val_n": 256,
+   "val_seed": 12345,
+   "ckpt_every": 200,
+   "plateau_ckpts": 3
+  },
+  "test_n": 512,
+  "test_seed": 99,
+  "armA_baseline": {
+   "exact_n": 187,
+   "n": 512,
+   "exact": 0.3652,
+   "field_acc": [
+    0.998,
+    0.615,
+    0.916,
+    0.785,
+    0.838
+   ]
+  }
+ },
+ "elapsed_s": 13972.1
+}

@@ -78,3 +78,8 @@ still unestimated (n=1).
 
 ## Scale3 Kaggle result (2026-12-31)
 Scale3 Kaggle update 2026-12-31: seed-2 DIVERGED exact 0/512 (U1 miss, recipe seed-fragile); channel/action-weighted continue from banked Arm A adapter exact 224/512=43.75% new best (U2 pass, S3>=50% miss, U3 channel .820<.90 miss, shuffle 6/256=2.34% U4 marginal miss, text 18/256) — see SCALE3_KAGGLE_REPORT.md.
+
+## Seed-robust fix (2026-12-31)
+FP32+no_tanh kernels/results vendored (kernel_seedrobust_*.py,
+results-seedrobust-*.json): divergence cured, best 51.17%, median
+23.44%, V1/V2 missed. See SEEDROBUST_REPORT.md.

@@ -1,0 +1,75 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.14.1+cu130"
+  },
+  "load": {
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "seeds": [
+    20261230,
+    777,
+    123,
+    999,
+    31337
+   ],
+   "adapters": {
+    "20261230": {
+     "sha256": "476993a059536d925000ae2f242c3b82cc1e9c56d54d1b8e3f0e2fccdf215088",
+     "bytes": 34855913
+    },
+    "777": {
+     "sha256": "fb20ff9f8d045f676cc0b555cac3da949dd27c9c813d1bd0517957c9181123f0",
+     "bytes": 34855823
+    },
+    "123": {
+     "sha256": "8f158c892e594a4f2308c60f46c96605a8a647549be6dbca421d2ca9a6837635",
+     "bytes": 34855823
+    },
+    "999": {
+     "sha256": "f1a25194cf1ef20c113a7909e99db8e358e5c9495478b2fdf5f67238b7597a5e",
+     "bytes": 34855823
+    },
+    "31337": {
+     "sha256": "f691a56e7295cc3fcc96e5c84120e0c3cb581e6389cafe5c79fe21b60883318b",
+     "bytes": 34855859
+    }
+   },
+   "load_s": 8.0,
+   "phase": "phase1t",
+   "work": "/content/distill"
+  },
+  "teacher_rate": {
+   "elapsed_512_s": 52.6,
+   "proj_full_min": 22.4,
+   "target_n": 13112,
+   "truncated": null
+  },
+  "teacher_pool": {
+   "full_train_combos": 13112,
+   "pool_n": 13112,
+   "topk": 64,
+   "teacher_tok_acc": 1.0,
+   "teacher_forced_seq_exact": 1.0,
+   "truncated": null,
+   "seconds": 1458.5,
+   "file": "teacher_pool.pt",
+   "bytes": 50627021,
+   "sha256": "fb2057c9e27b70a5b7f5c67a9a965ee570e32668050bad75cda832671fc9ede4"
+  },
+  "final": {
+   "vram_peak_gib": 5.25,
+   "elapsed_s": 1508.4
+  }
+ },
+ "started": 1798754495.2143738,
+ "lane": "distill",
+ "phase": "phase1t",
+ "elapsed_s": 1508.4
+}

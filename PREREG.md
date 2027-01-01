@@ -173,6 +173,7 @@ kernel A seeds 20261230/777/123, kernel B seeds 999/31337, each 2400 steps
 bs64 eval512, adapters banked; then controls+weighted-continue kernel from
 median/best adapters. FP32 OOM fixes from probe4 v2 carried (gradient
 checkpointing, logits_to_keep, expandable_segments; math identical).
+
 ## Amendment 2026-12-31 validation selection + adapter averaging (BEFORE any valavg run)
 Peter chose validation selection + adapter averaging. Facts: fp32_no_tanh
 confirm 5 seeds exact/512 seed99: 20261230 126 (24.61%), 777 82 (16.02%),
@@ -180,7 +181,7 @@ confirm 5 seeds exact/512 seed99: 20261230 126 (24.61%), 777 82 (16.02%),
 zero diverged. All 5 final adapters banked locally (sha256 verified vs
 SEEDROBUST_REPORT for best/median; all five hashed in VALAVG_REPORT).
 No periodic checkpoints exist from confirm.
-QUOTA/BUDGET PLAN (hard): Kaggle GPU quota read before run
+QUOTA/BUDGET PLAN (hard): Kaggle lesteryannes GPU quota read before run
 19:16:14 used / 30h (~10.7h left). Plan: Leg A eval-only averaging kernel
 est <=0.7h; Leg B retrain 3 seeds (31337 worst, 999 median, 777) FP32
 2400 steps bs64 with val checkpointing est ~2.2h/seed = ~6.6h; total est
@@ -213,3 +214,43 @@ their final test. W4 rescue: seed31337 best-val test exact >=10% (52/512)
 vs original 0.98%. W5 best overall test exact vs 51.17% (262/512) reported,
 maintained if >=262. W6 controls null/shuffle <=2% n=256 best arm.
 Quota before/after reported. Push after verified merge only.
+
+## Amendment 2027-01-01 ensemble distillation into single adapter (BEFORE any distill run)
+Peter chose distill ensemble into single adapter. Facts: logit ensemble
+all5 test 445/512=86.91%, top3 432/512=84.38%, best single seed123
+262/512=51.17%, median seed999 120/512=23.44%, weight averaging 0/512.
+Ensemble null/shuffle controls were NOT run last leg (named gap).
+COMPUTE (hard budget): Kaggle lesteryannes quota read 2027-01-01 before
+run: used 26:09:15/30h, left 3:50:45. Keep >=1h Kaggle reserve. Prefer
+Colab free T4 first: provisioning cap ~30min, primary account + ONE
+fallback account (identifiers scrubbed), isolated registry, restore primary after, teardown
+verified. Kaggle only if Colab blocks AND estimated kernel runtime fits
+within left-minus-1h-reserve (<=~2.8h). Route/quota before/after reported.
+TEACHER: all5 logit ensemble (mean next-token log-prob, fp32_no_tanh
+adapters, sha256 as VALAVG_REPORT). Teacher soft targets precomputed ONCE
+on training-distribution pool only (held() combos excluded; templates
+0-2 as training, prefix 64D): pool = all non-held combos shuffled
+seed777001, tpl=i%3, adaptively truncated to 8192/6144 only if measured
+precompute rate projects >25min (truncation stated). Store top-64 mean
+log-prob values+indices per answer token position (teacher forcing on
+ground-truth answer prefix); KD uses top-64 renormalized at temperature
+T=2 (truncation approximation stated). Cache reused across student arms.
+STUDENT arms prioritized: A init seed123 adapter, B init median seed999
+(if compute budget after A), C fresh init only if budget remains.
+Recipe: FP32 sender+receiver, no_tanh (FP16 NaN lesson), full 64D z
+(no prefix masking in KD phase, stated deviation from confirm recipe),
+bs64, cap 1000 steps/arm, lr peak 3e-4 cosine warmup50 floor10%,
+loss = 0.7*KD(T=2, top64) + 0.3*hard CE, clip1.0. Validation exact
+n=256 seed12345 every 100 steps, best-val checkpoint selection
+(plateau stop stale>=4), test512 seed99 ONCE for selected checkpoint.
+CHEAP CONTROLS first: ensemble null (all z=0) + shuffle (same permutation
+all adapters) n=256; ensemble bandwidth prefix 4/8/16/32/64 n=256.
+Student selected controls null/shuffle n=256.
+Bars (missed=missed): X1 PRIMARY student A selected test exact >=65%
+(333/512). X2 stretch >=75% (384/512), >=80% (410/512) reported.
+X3 student A >262/512 best single. X4 ensemble null AND shuffle each
+<=2% n=256; student A selected null/shuffle each <=2% n=256.
+X5 ensemble bandwidth curve reported (monotonicity stated, no pass bar).
+X6 arm B if run: exact vs median 120/512 and vs 262/512 reported.
+If both compute routes block: BLOCKED, no numbers claimed, honest
+labelled push only. Push after verified merge only.

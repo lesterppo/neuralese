@@ -1,0 +1,379 @@
+{
+ "phases": {
+  "gpu": {
+   "name": "Tesla T4",
+   "cc": "7.5",
+   "vram_gib": 14.56,
+   "torch": "2.14.1+cu130"
+  },
+  "load": {
+   "receiver": "HuggingFaceTB/SmolLM2-360M-Instruct",
+   "cfg": {
+    "fp32": true,
+    "no_tanh": true
+   },
+   "seeds": [
+    20261230,
+    777,
+    123,
+    999,
+    31337
+   ],
+   "adapters": {
+    "20261230": {
+     "sha256": "476993a059536d925000ae2f242c3b82cc1e9c56d54d1b8e3f0e2fccdf215088",
+     "bytes": 34855913
+    },
+    "777": {
+     "sha256": "fb20ff9f8d045f676cc0b555cac3da949dd27c9c813d1bd0517957c9181123f0",
+     "bytes": 34855823
+    },
+    "123": {
+     "sha256": "8f158c892e594a4f2308c60f46c96605a8a647549be6dbca421d2ca9a6837635",
+     "bytes": 34855823
+    },
+    "999": {
+     "sha256": "f1a25194cf1ef20c113a7909e99db8e358e5c9495478b2fdf5f67238b7597a5e",
+     "bytes": 34855823
+    },
+    "31337": {
+     "sha256": "f691a56e7295cc3fcc96e5c84120e0c3cb581e6389cafe5c79fe21b60883318b",
+     "bytes": 34855859
+    }
+   },
+   "load_s": 11.9,
+   "phase": "phase1",
+   "work": "/content/distill"
+  },
+  "ensemble_null256": {
+   "n": 256,
+   "exact_n": 0,
+   "exact": 0.0,
+   "field_acc": [
+    0.3047,
+    0.0078,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult cancelled model alpha"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "toolresult cancelled model alpha"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult cancelled model alpha"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "toolresult cancelled model alpha"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult cancelled model alpha"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "toolresult cancelled model alpha"
+    }
+   ],
+   "mode": "null",
+   "prefix": 64
+  },
+  "ensemble_shuffle256": {
+   "n": 256,
+   "exact_n": 5,
+   "exact": 0.0195,
+   "field_acc": [
+    0.2617,
+    0.0352,
+    0.0586,
+    0.043,
+    0.2734
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0392,
+    "toolresult": 0.0128,
+    "planhandoff": 0.0152,
+    "errorrepair": 0.0164
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult not_found zero web beta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "planhandoff deploy waiting user alpha"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "planhandoff monitor late user gamma"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult partial some cache beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "toolresult cancelled one model beta"
+    }
+   ],
+   "mode": "shuffle",
+   "prefix": 64
+  },
+  "ensemble_bandwidth4_256": {
+   "n": 256,
+   "exact_n": 6,
+   "exact": 0.0234,
+   "field_acc": [
+    0.9961,
+    0.2344,
+    0.2617,
+    0.4922,
+    0.7148
+   ],
+   "per_kind_exact": {
+    "delegation": 0.0784,
+    "toolresult": 0.0,
+    "planhandoff": 0.0,
+    "errorrepair": 0.0328
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error none cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge critical team beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult ok one local beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff merge blocked tool delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult cancelled all queue beta"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair conflict rollback now beta"
+    }
+   ],
+   "mode": "z",
+   "prefix": 4
+  },
+  "ensemble_bandwidth8_256": {
+   "n": 256,
+   "exact_n": 19,
+   "exact": 0.0742,
+   "field_acc": [
+    0.9961,
+    0.4062,
+    0.2656,
+    0.7305,
+    0.8984
+   ],
+   "per_kind_exact": {
+    "delegation": 0.1569,
+    "toolresult": 0.0256,
+    "planhandoff": 0.0303,
+    "errorrepair": 0.1148
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error zero cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge critical user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult ok one model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff cleanup waiting data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult ok all queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait auto alpha"
+    }
+   ],
+   "mode": "z",
+   "prefix": 8
+  },
+  "ensemble_bandwidth16_256": {
+   "n": 256,
+   "exact_n": 184,
+   "exact": 0.7188,
+   "field_acc": [
+    1.0,
+    0.832,
+    0.918,
+    0.957,
+    0.9805
+   ],
+   "per_kind_exact": {
+    "delegation": 0.7843,
+    "toolresult": 0.5641,
+    "planhandoff": 0.7273,
+    "errorrepair": 0.8525
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult done zero file beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later alpha"
+    }
+   ],
+   "mode": "z",
+   "prefix": 16
+  },
+  "ensemble_bandwidth32_256": {
+   "n": 256,
+   "exact_n": 212,
+   "exact": 0.8281,
+   "field_acc": [
+    1.0,
+    0.8828,
+    0.9805,
+    0.9883,
+    0.9766
+   ],
+   "per_kind_exact": {
+    "delegation": 0.8627,
+    "toolresult": 0.7436,
+    "planhandoff": 0.8788,
+    "errorrepair": 0.8525
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult cancelled zero model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later alpha"
+    }
+   ],
+   "mode": "z",
+   "prefix": 32
+  },
+  "ensemble_bandwidth64_256": {
+   "n": 256,
+   "exact_n": 223,
+   "exact": 0.8711,
+   "field_acc": [
+    1.0,
+    0.9062,
+    0.9922,
+    0.9922,
+    0.9805
+   ],
+   "per_kind_exact": {
+    "delegation": 0.9216,
+    "toolresult": 0.8077,
+    "planhandoff": 0.9242,
+    "errorrepair": 0.8525
+   },
+   "samples": [
+    {
+     "want": "toolresult empty one cache delta",
+     "got": "toolresult error one cache delta"
+    },
+    {
+     "want": "delegation merge urgent user beta",
+     "got": "delegation merge urgent user beta"
+    },
+    {
+     "want": "toolresult done zero model beta",
+     "got": "toolresult not_found zero model beta"
+    },
+    {
+     "want": "planhandoff resume middle data delta",
+     "got": "planhandoff resume middle data delta"
+    },
+    {
+     "want": "toolresult running few queue gamma",
+     "got": "toolresult running few queue gamma"
+    },
+    {
+     "want": "errorrepair overflow wait later alpha",
+     "got": "errorrepair overflow wait later alpha"
+    }
+   ],
+   "mode": "z",
+   "prefix": 64
+  },
+  "error": {
+   "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 1.12 GiB. GPU 0 has a total capacity of 14.56 GiB of which 893.81 MiB is free. Including non-PyTorch memory, this process has 13.69 GiB memory in use. Of the allocated memory 13.46 GiB is allocated by PyTorch, and 106.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+   "tb": "Traceback (most recent call last):\n  File \"/content/distill/driver_distill.py\", line 643, in <module>\n    pool = teacher_precompute(ads)\n  File \"/content/distill/driver_distill.py\", line 482, in teacher_precompute\n    z = ad.encode(batch, lambda i, t=tpls: t[i])\n  File \"/content/distill/driver_distill.py\", line 110, in encode\n    out = sender(inputs_embeds=inp, attention_mask=mask, output_hidden_states=True)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py\", line 178, in wrapped_func\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1040, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 484, in forward\n    logits = self.lm_head(hidden_states)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1783, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1794, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py\", line 134, in forward\n    return F.linear(input, self.weight, self.bias)\n           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.12 GiB. GPU 0 has a total capacity of 14.56 GiB of which 893.81 MiB is free. Including non-PyTorch memory, this process has 13.69 GiB memory in use. Of the allocated memory 13.46 GiB is allocated by PyTorch, and 106.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+  }
+ },
+ "started": 1798753114.99463,
+ "lane": "distill",
+ "phase": "phase1",
+ "elapsed_s": 827.7
+}

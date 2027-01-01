@@ -100,3 +100,6 @@ but 5x inference, ensemble controls not yet run. Val checkpoint
 selection gains +20/+23 items on viable seeds, does not rescue bad
 seed (W3/W4 missed); retrained finals replicate confirm exactly.
 See VALAVG_REPORT.md.
+
+## Ensemble distillation result (2027-01-01)
+Distillation: student A (init seed123) selected exact 283/512=55.27% (X1 >=65% MISS, X3 >51.17% best single PASS, controls pass); student B (init median seed999) 160/512=31.25% (vs median 23.44%, below best single); ensemble controls null 0/256 shuffle 5/256, bandwidth 6/19/184/212/223 per256 at 4/8/16/32/64D monotonic. Ensemble 86.91% NOT absorbed into one adapter. See DISTILL_REPORT.md.

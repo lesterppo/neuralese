@@ -90,3 +90,6 @@ results-valavg-a/b1/b2.json): averaging A1-A4 0/512 collapse (W1
 miss), logit ensembles 445/512=86.91% all5 / 432/512 top3 (W2/W5
 pass), val selection best-val 1/140/105 vs final 5/120/82 per512
 (W3/W4 miss). See VALAVG_REPORT.md.
+
+## Ensemble distillation result (2027-01-01)
+Distillation: student A (init seed123) selected exact 283/512=55.27% (X1 >=65% MISS, X3 >51.17% best single PASS, controls pass); student B (init median seed999) 160/512=31.25% (vs median 23.44%, below best single); ensemble controls null 0/256 shuffle 5/256, bandwidth 6/19/184/212/223 per256 at 4/8/16/32/64D monotonic. Ensemble 86.91% NOT absorbed into one adapter. See DISTILL_REPORT.md.
